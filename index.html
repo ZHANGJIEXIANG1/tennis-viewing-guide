@@ -331,6 +331,11 @@ td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right
 .res p{font-size:13px;color:var(--ink-2);margin-top:5px}
 .res .watch{font-size:12.5px;color:var(--ball-deep);font-weight:600;margin-top:7px;display:block}
 
+.progress-io{margin-top:44px;border:1px dashed var(--deep);border-radius:14px;padding:16px 18px;background:#F6F9F1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.progress-io span{font-size:13px;color:var(--ink-2);line-height:1.6;flex:1;min-width:220px}
+.pio-row{display:flex;gap:10px;flex-shrink:0}
+.pio-btn{border:1.5px solid var(--deep);background:#fff;color:var(--deep);border-radius:99px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--sans)}
+.pio-btn:hover{background:var(--deep);color:var(--ball)}
 footer.foot{text-align:center;color:var(--ink-3);font-size:12.5px;padding:30px 0 0;border-top:1px solid var(--line);margin-top:50px}
 
 /* ============ 响应式 ============ */
@@ -387,13 +392,79 @@ footer.foot{text-align:center;color:var(--ink-3);font-size:12.5px;padding:30px 0
    状态与存储
 ================================================================ */
 var STORE_KEY='tennis-class-progress-v1';
-var defaultState={unlocked:1,quiz:{},hw:{},finalBest:null,finalPassed:false};
-function loadState(){
-  try{var s=JSON.parse(localStorage.getItem(STORE_KEY));return Object.assign({},defaultState,s||{});}
-  catch(e){return Object.assign({},defaultState);}
+var STORE_BAK=STORE_KEY+'.bak';   // 备份存档：主存档损坏/被清理时兜底，避免进度一夜清零
+var STORE_VER=1;
+function defaultState(){return {unlocked:1,quiz:{},hw:{},finalBest:null,finalPassed:false,lastView:null};}
+function safeParse(s){try{return JSON.parse(s);}catch(e){return null;}}
+/* 健壮合并：字段逐个校验，脏数据/缺字段都能回退到安全值 */
+function mergeState(saved){
+  var base=defaultState();
+  if(!saved||typeof saved!=='object')return base;
+  if(Number.isInteger(saved.unlocked)&&saved.unlocked>=1&&saved.unlocked<=7)base.unlocked=saved.unlocked;
+  if(saved.quiz&&typeof saved.quiz==='object')base.quiz=saved.quiz;
+  if(saved.hw&&typeof saved.hw==='object')base.hw=saved.hw;
+  if(typeof saved.finalBest==='number')base.finalBest=saved.finalBest;
+  if(saved.finalPassed===true)base.finalPassed=true;
+  if(typeof saved.lastView==='string')base.lastView=saved.lastView;
+  return base;
 }
-function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(STATE));}catch(e){}}
+function loadState(){
+  var main=safeParse(localStorage.getItem(STORE_KEY));
+  if(!main)main=safeParse(localStorage.getItem(STORE_BAK)); // 主存档缺失/损坏 → 回退备份
+  return mergeState(main);
+}
 var STATE=loadState();
+function saveState(){
+  try{
+    STATE.v=STORE_VER;STATE.savedAt=new Date().toISOString();
+    var raw=JSON.stringify(STATE);
+    localStorage.setItem(STORE_KEY,raw);
+    localStorage.setItem(STORE_BAK,raw); // 主备双写
+  }catch(e){}
+}
+/* ---- 纯 UTF-8 Base64（不依赖 btoa/Buffer，浏览器与测试环境一致） ---- */
+function toUtf8(str){var b=[];for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);
+  if(c<0x80)b.push(c);
+  else if(c<0x800)b.push(0xc0|(c>>6),0x80|(c&63));
+  else if(c>=0xD800&&c<=0xDBFF){var c2=str.charCodeAt(++i);var cp=0x10000+((c-0xD800)<<10)+(c2-0xDC00);
+    b.push(0xf0|(cp>>18),0x80|((cp>>12)&63),0x80|((cp>>6)&63),0x80|(cp&63));}
+  else b.push(0xe0|(c>>12),0x80|((c>>6)&63),0x80|(c&63));}return b;}
+function fromUtf8(b){var s='',i=0;
+  while(i<b.length){var c=b[i];
+    if(c<0x80){s+=String.fromCharCode(c);i++;}
+    else if(c>>5===6){s+=String.fromCharCode(((c&31)<<6)|(b[i+1]&63));i+=2;}
+    else if(c>>4===14){s+=String.fromCharCode(((c&15)<<12)|((b[i+1]&63)<<6)|(b[i+2]&63));i+=3;}
+    else{var cp=((c&7)<<18)|((b[i+1]&63)<<12)|((b[i+2]&63)<<6)|(b[i+3]&63);cp-=0x10000;
+      s+=String.fromCharCode(0xD800+(cp>>10),0xDC00+(cp&1023));i+=4;}}return s;}
+var B64K='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+function b64encode(str){var b=toUtf8(str),o='';for(var i=0;i<b.length;i+=3){var n=(b[i]<<16)|((b[i+1]||0)<<8)|(b[i+2]||0);
+  o+=B64K[(n>>18)&63]+B64K[(n>>12)&63]+(i+1<b.length?B64K[(n>>6)&63]:'=')+(i+2<b.length?B64K[n&63]:'=');}return o;}
+function b64decode(s){s=String(s).replace(/[^A-Za-z0-9+/]/g,'');var b=[];
+  for(var i=0;i<s.length;i+=4){var n=(B64K.indexOf(s[i])<<18)|(B64K.indexOf(s[i+1])<<12)|((s[i+2]?B64K.indexOf(s[i+2]):0)<<6)|(s[i+3]?B64K.indexOf(s[i+3]):0);
+    b.push((n>>16)&255);if(s[i+2]&&s[i+2]!=='=')b.push((n>>8)&255);if(s[i+3]&&s[i+3]!=='=')b.push(n&255);}return fromUtf8(b);}
+/* ---- 可单测的核心逻辑 ---- */
+var AppCore={};
+AppCore.recordStageQuiz=function(state,stageId,stageIndex,correct,total,sel){
+  var score=Math.round(correct/total*100),pass=score>=80;
+  state.quiz[stageId]={score:score,passed:pass,sel:sel||{}};
+  if(pass&&stageIndex<6)state.unlocked=Math.max(state.unlocked,stageIndex+1);
+  return {score:score,passed:pass};
+};
+AppCore.exportProgress=function(state){
+  var pick={v:STORE_VER,unlocked:state.unlocked,quiz:state.quiz,hw:state.hw,
+    finalBest:state.finalBest,finalPassed:state.finalPassed,lastView:state.lastView};
+  return 'TENNIS1:'+b64encode(JSON.stringify(pick));
+};
+AppCore.importProgress=function(code,state){
+  try{
+    if(typeof code!=='string'||code.indexOf('TENNIS1:')!==0)return {ok:false,msg:'bad-code'};
+    var obj=safeParse(b64decode(code.slice(7)));
+    var m=mergeState(obj);
+    state.unlocked=m.unlocked;state.quiz=m.quiz;state.hw=m.hw;
+    state.finalBest=m.finalBest;state.finalPassed=m.finalPassed;state.lastView=m.lastView;
+    saveState();return {ok:true};
+  }catch(e){return {ok:false,msg:String(e)};}
+};
 
 /* 工具 */
 function $(s,r){return (r||document).querySelector(s);}
@@ -1112,8 +1183,26 @@ function renderHome(){
     +'<tr><td>第 5 步</td><td>旋转、站位、攻防与球员风格</td><td>看懂战术博弈</td></tr>'
     +'<tr><td>第 6 步</td><td>技术统计、鹰眼、礼仪与球迷黑话</td><td>像老球迷一样聊球</td></tr>'
     +'</tbody></table></div>'
-    +'<footer class="foot">网球观赛课堂 · 面向观赛入门，规则口径以 ITF/ATP/WTA 官方最新规则为准 · 学习进度仅保存在本浏览器</footer>';
+    +'<div class="progress-io"><span>进度会自动保存在本浏览器；换手机、换浏览器或清理缓存前，可导出“进度码”备份，之后导入即可无缝续学。</span>'
+    +'<div class="pio-row"><button type="button" class="pio-btn" id="expProg">导出进度码</button>'
+    +'<button type="button" class="pio-btn" id="impProg">导入恢复进度</button></div></div>'
+    +'<footer class="foot">网球观赛课堂 · 面向观赛入门，规则口径以 ITF/ATP/WTA 官方最新规则为准 · 学习进度保存在本浏览器（主备双份，可导出迁移）</footer>';
   $all('.path-card').forEach(function(c){c.addEventListener('click',function(){location.hash=c.getAttribute('data-href');});});
+  var exp=$('#expProg');
+  if(exp)exp.addEventListener('click',function(){
+    var code=AppCore.exportProgress(STATE);
+    if(typeof window.prompt==='function'){window.prompt('复制下面的进度码并妥善保存，换设备后点“导入恢复进度”：',code);}
+    else{alert(code);}
+  });
+  var imp=$('#impProg');
+  if(imp)imp.addEventListener('click',function(){
+    if(typeof window.prompt!=='function'){alert('当前环境不支持粘贴导入，请在系统浏览器中操作');return;}
+    var c=window.prompt('粘贴此前导出的进度码：');
+    if(!c)return;
+    var r=AppCore.importProgress(c.trim(),STATE);
+    alert(r.ok?'进度已恢复，继续学习吧':'进度码无效，请检查是否复制完整');
+    if(r.ok){renderNav('home');renderHome();refreshGlobal();}
+  });
 }
 
 /* ================ 阶段页 ================ */
@@ -1274,10 +1363,9 @@ function renderQuiz(s){
       for(var i=0;i<s.quiz.length;i++)if(sel[i]===undefined){alert('第 '+(i+1)+' 题还没有作答');return;}
       submitted=true;
       var c=s.quiz.filter(function(q,qi){return sel[qi]===q.a;}).length;
-      var score=Math.round(c/s.quiz.length*100),pass=score>=80;
       var idx=STAGES.indexOf(s)+1;
-      STATE.quiz[s.id]={score:score,passed:pass,sel:sel};
-      if(pass&&idx<6)STATE.unlocked=Math.max(STATE.unlocked,idx+1);
+      var qr=AppCore.recordStageQuiz(STATE,s.id,idx,c,s.quiz.length,sel);
+      var score=qr.score,pass=qr.passed;
       saveState();paint();renderNav(location.hash.replace('#/',''));refreshGlobal();
       if(pass)window.scrollTo({top:mount.offsetTop-40,behavior:'smooth'});
     });
@@ -1369,16 +1457,21 @@ function renderFinal(){
 
 /* ================ 路由与初始化 ================ */
 function closeSidebar(){$('#sidebar').classList.remove('open');$('#mask').classList.remove('show');}
+function rememberView(h){STATE.lastView=h;saveState();}
 function router(){
   var h=location.hash||'#/home';
   var m=h.match(/^#\/s(\d)$/);
-  if(m){var i=+m[1];if(i>STATE.unlocked){location.hash='#/home';return;}renderNav('s'+i);renderStage(i);}
-  else if(h==='#/final'){renderNav('final');renderFinal();window.scrollTo(0,0);}
-  else{location.hash='#/home';renderNav('home');renderHome();window.scrollTo(0,0);}
+  if(m){var i=+m[1];if(i>STATE.unlocked){location.hash='#/home';return;}rememberView('#/s'+i);renderNav('s'+i);renderStage(i);}
+  else if(h==='#/final'){rememberView('#/final');renderNav('final');renderFinal();window.scrollTo(0,0);}
+  else{if(h!=='#/home')location.hash='#/home';rememberView('#/home');renderNav('home');renderHome();window.scrollTo(0,0);}
 }
 $('#menuBtn').addEventListener('click',function(){$('#sidebar').classList.add('open');$('#mask').classList.add('show');});
 $('#mask').addEventListener('click',closeSidebar);
 window.addEventListener('hashchange',router);
+(function restoreView(){   // 重新打开时自动回到上次离开的阶段，而不是总从首页开始
+  var h=location.hash;
+  if(!h||h==='#'){location.hash=STATE.lastView||'#/home';}
+})();
 router();
 </script>
 </body>

@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>网球观赛课堂 · 从记分牌到战术板的六步入门</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ============ 设计令牌 ============ */
+:root{
+  --paper:#F2F5EC;
+  --paper-2:#E9EEE1;
+  --card:#FFFFFF;
+  --ink:#1B2620;
+  --ink-2:#46544B;
+  --ink-3:#78837A;
+  --deep:#123C2C;
+  --deep-2:#1C523D;
+  --deep-3:#0E2F23;
+  --ball:#D9E257;
+  --ball-deep:#AEBC1F;
+  --hard:#2E6FB7;
+  --clay:#C4622D;
+  --grass:#3E7D44;
+  --line:#DCE3D0;
+  --right:#2E7D46;
+  --wrong:#C0492F;
+  --gold:#B8893B;
+  --radius:14px;
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--paper);
+  line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--ball);color:var(--deep)}
+
+/* ============ 布局骨架 ============ */
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:288px;flex-shrink:0;background:var(--deep);color:#DCE7DD;
+  position:fixed;top:0;bottom:0;left:0;overflow-y:auto;z-index:50;
+  display:flex;flex-direction:column;
+}
+.main{flex:1;margin-left:288px;min-width:0}
+.wrap{max-width:880px;margin:0 auto;padding:56px 48px 120px}
+
+/* ============ 侧栏 ============ */
+.brand{padding:30px 26px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
+.brand-row{display:flex;align-items:center;gap:12px}
+.brand-ball{width:38px;height:38px;flex-shrink:0}
+.brand h1{font-family:var(--serif);font-size:19px;font-weight:700;color:#fff;letter-spacing:.5px;line-height:1.3}
+.brand p{font-size:12px;color:#9DB5A6;margin-top:3px;letter-spacing:2px}
+.progress-mini{padding:16px 26px 6px}
+.progress-mini .bar{height:5px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.progress-mini .bar i{display:block;height:100%;background:var(--ball);border-radius:99px;width:0;transition:width .5s}
+.progress-mini span{font-size:11.5px;color:#9DB5A6;display:block;margin-top:7px;letter-spacing:.5px}
+.nav{padding:10px 14px 30px}
+.nav a{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;
+  color:#C4D3C7;text-decoration:none;font-size:14px;margin-bottom:2px;
+  transition:background .2s,color .2s;cursor:pointer;position:relative;
+}
+.nav a .n{
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;font-size:12px;font-weight:700;
+  border:1.5px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);transition:all .2s;
+}
+.nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav a.active{background:var(--ball);color:var(--deep);font-weight:700}
+.nav a.active .n{background:var(--deep);color:var(--ball);border-color:var(--deep)}
+.nav a.done .n{background:var(--ball-deep);border-color:var(--ball-deep);color:var(--deep)}
+.nav a.locked{opacity:.42;cursor:not-allowed}
+.nav a.locked:hover{background:transparent;color:#C4D3C7}
+.nav .nav-sub{font-size:11.5px;opacity:.75;display:block;margin-top:1px}
+.nav-final{margin-top:14px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
+.nav-final a{color:var(--ball)}
+.mobile-top{
+  display:none;position:sticky;top:0;z-index:40;background:var(--deep);color:#fff;
+  align-items:center;gap:14px;padding:13px 18px;
+}
+.mobile-top button{background:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;color:#fff;width:38px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mobile-top .t{font-family:var(--serif);font-weight:700;font-size:16px}
+.sidebar-mask{display:none;position:fixed;inset:0;background:rgba(10,25,18,.55);z-index:45}
+
+/* ============ 首页 Hero ============ */
+.hero{
+  background:var(--deep);color:#EAF2E9;border-radius:22px;padding:54px 50px;position:relative;
+  overflow:hidden;margin-bottom:44px;
+}
+.hero::after{
+  content:"";position:absolute;right:-70px;top:-70px;width:300px;height:300px;border-radius:50%;
+  border:2px solid rgba(217,226,87,.25);
+  box-shadow:0 0 0 34px rgba(217,226,87,.06),0 0 0 68px rgba(217,226,87,.04);
+}
+.hero .kicker{font-size:13px;letter-spacing:4px;color:var(--ball);margin-bottom:16px;font-weight:500}
+.hero h2{font-family:var(--serif);font-size:40px;line-height:1.3;font-weight:900;color:#fff;max-width:560px;position:relative;z-index:2}
+.hero p{margin-top:18px;max-width:560px;color:#BCCDBF;font-size:15px;position:relative;z-index:2}
+.hero-actions{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:2}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:var(--sans);
+  font-size:14.5px;font-weight:700;padding:12px 24px;border-radius:99px;text-decoration:none;
+  transition:transform .15s,box-shadow .15s,background .2s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ball);color:var(--deep)}
+.btn-primary:hover{background:#E4EC6E}
+.btn-ghost{background:transparent;color:#EAF2E9;border:1.5px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:var(--ball);color:var(--ball)}
+.btn-dark{background:var(--deep);color:#fff}
+.btn-dark:hover{background:var(--deep-2)}
+.btn-line{background:#fff;color:var(--deep);border:1.5px solid var(--line)}
+.btn-line:hover{border-color:var(--deep)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.sec-title{font-family:var(--serif);font-size:26px;font-weight:800;margin:8px 0 6px;color:var(--deep)}
+.sec-lead{color:var(--ink-2);font-size:15px;margin-bottom:26px}
+
+/* 学习路径卡片 */
+.path-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:8px}
+.path-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;
+  text-decoration:none;color:inherit;display:flex;gap:16px;transition:transform .18s,box-shadow .18s;cursor:pointer;position:relative;
+}
+.path-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(18,60,44,.1)}
+.path-card .pn{
+  font-family:var(--serif);font-size:30px;font-weight:900;color:var(--paper-2);line-height:1;min-width:44px;
+}
+.path-card h3{font-family:var(--serif);font-size:17.5px;font-weight:700;color:var(--deep)}
+.path-card p{font-size:13.5px;color:var(--ink-2);margin-top:6px}
+.path-card .tag{display:inline-block;margin-top:10px;font-size:11.5px;background:var(--paper-2);color:var(--deep-2);padding:3px 10px;border-radius:99px;font-weight:500}
+.path-card.locked{opacity:.5;pointer-events:none}
+.path-card .state{position:absolute;top:16px;right:16px;font-size:11.5px;color:var(--ink-3)}
+.path-card .state.done{color:var(--right);font-weight:700}
+
+/* 首页三栏说明 */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.how .ico{width:30px;height:30px;margin-bottom:10px;color:var(--deep-2)}
+.how h4{font-size:14.5px;font-family:var(--serif);font-weight:700;margin-bottom:5px}
+.how p{font-size:13px;color:var(--ink-2);line-height:1.65}
+
+/* ============ 阶段正文 ============ */
+.stage-head{border-bottom:2px solid var(--deep);padding-bottom:22px;margin-bottom:32px}
+.stage-head .no{font-family:var(--serif);font-size:14px;letter-spacing:3px;color:var(--ball-deep);font-weight:700}
+.stage-head h2{font-family:var(--serif);font-size:34px;font-weight:900;color:var(--deep);margin:6px 0 8px}
+.stage-head .goal{font-size:14.5px;color:var(--ink-2)}
+.stage-head .goal b{color:var(--deep)}
+.block{margin-bottom:30px}
+.block h3{
+  font-family:var(--serif);font-size:20px;font-weight:700;color:var(--deep);margin-bottom:12px;
+  padding-left:13px;border-left:4px solid var(--ball-deep);line-height:1.4;
+}
+.block h4{font-size:16px;font-weight:700;margin:18px 0 8px;color:var(--ink)}
+.block p{margin-bottom:11px;color:#2C3831}
+.block ul,.block ol{margin:0 0 12px 22px}
+.block li{margin-bottom:7px}
+.block strong{color:var(--deep)}
+.term{font-family:var(--sans);font-weight:700;color:var(--deep-2)}
+.en{font-family:Georgia,serif;font-style:italic;color:var(--ink-2)}
+
+.callout{
+  background:#FBFCF5;border:1px solid #E3E9C9;border-left:4px solid var(--ball-deep);
+  border-radius:10px;padding:15px 18px;margin:16px 0;font-size:14.5px;
+}
+.callout .ct{font-weight:700;color:var(--deep);display:block;margin-bottom:4px;font-size:13.5px;letter-spacing:1px}
+.warn{background:#FCF4EF;border-color:#ECCDBB;border-left-color:var(--clay)}
+.warn .ct{color:var(--clay)}
+.tip{background:#EFF5F0;border-color:#CDE0D2;border-left-color:var(--grass)}
+.tip .ct{color:var(--grass)}
+
+/* 表格 */
+.tbl-wrap{overflow-x:auto;margin:16px 0;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;min-width:520px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--deep);color:#fff;font-weight:600;font-size:13.5px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#F8FAF4}
+td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+
+/* 计分阶梯图 */
+.ladder{display:flex;align-items:stretch;gap:0;margin:18px 0;flex-wrap:wrap}
+.ladder .rung{
+  flex:1;min-width:96px;background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:13px 10px;text-align:center;position:relative;margin-right:26px;
+}
+.ladder .rung:last-child{margin-right:0}
+.ladder .rung::after{
+  content:"";position:absolute;right:-24px;top:50%;width:22px;height:2px;background:var(--ball-deep);
+}
+.ladder .rung:last-child::after{display:none}
+.ladder .rv{font-family:var(--serif);font-size:21px;font-weight:900;color:var(--deep)}
+.ladder .rl{font-size:12px;color:var(--ink-3);margin-top:3px}
+
+/* 满贯卡片 */
+.slam{border-radius:var(--radius);overflow:hidden;background:#fff;border:1px solid var(--line);margin:20px 0}
+.slam .ph{height:210px;overflow:hidden;position:relative}
+.slam .ph img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.slam .ph .ribbon{position:absolute;left:0;top:18px;padding:7px 16px;font-family:var(--serif);font-weight:700;color:#fff;font-size:14px;letter-spacing:1px}
+.slam .bd{padding:20px 22px}
+.slam .bd h4{font-family:var(--serif);font-size:19px;margin-bottom:4px}
+.slam .bd .meta{font-size:13px;color:var(--ink-3);margin-bottom:10px}
+.slam .bd ul{margin-left:18px;font-size:14px}
+.slam-hard .ribbon{background:var(--hard)}
+.slam-clay .ribbon{background:var(--clay)}
+.slam-grass .ribbon{background:var(--grass)}
+
+/* 层级金字塔 */
+.tier{margin:18px 0}
+.tier .row{display:flex;align-items:center;margin-bottom:8px;gap:14px}
+.tier .lab{width:118px;flex-shrink:0;text-align:right;font-size:13.5px;font-weight:700;color:var(--deep)}
+.tier .track{flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;height:44px;position:relative;overflow:hidden}
+.tier .fill{height:100%;background:var(--deep-2);display:flex;align-items:center;padding-left:16px;color:#fff;font-size:13px;font-weight:600;border-radius:7px 0 0 7px}
+.tier .pts{width:96px;flex-shrink:0;font-size:12.5px;color:var(--ink-2)}
+
+/* ============ 计分模拟器 ============ */
+.sim{
+  background:var(--deep-3);border-radius:var(--radius);padding:26px 24px;margin:20px 0;color:#EAF2E9;
+}
+.sim .sim-title{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ball);margin-bottom:4px}
+.sim .sim-desc{font-size:12.5px;color:#9DB5A6;margin-bottom:18px}
+.scoreboard{background:#0A2118;border:1px solid rgba(217,226,87,.25);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.sb-row{display:grid;grid-template-columns:1.4fr repeat(4,1fr);align-items:center;text-align:center}
+.sb-row.head{background:rgba(255,255,255,.06);font-size:11.5px;letter-spacing:1px;color:#9DB5A6;padding:8px 0}
+.sb-row.pl{padding:13px 0;border-top:1px solid rgba(255,255,255,.07);font-size:15px}
+.sb-row.pl .nm{text-align:left;padding-left:18px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+.sb-row.pl .serve-dot{width:9px;height:9px;border-radius:50%;background:var(--ball);flex-shrink:0;visibility:hidden}
+.sb-row.pl.serving .serve-dot{visibility:visible;box-shadow:0 0 8px var(--ball)}
+.sb-row.pl .cell{font-family:Georgia,serif;font-size:18px;font-weight:700}
+.sb-row.pl .cell.cur{color:var(--ball)}
+.sb-status{text-align:center;font-size:13px;color:var(--ball);min-height:22px;margin-bottom:14px;font-weight:600}
+.sim-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.sim-btns button{
+  border:none;border-radius:99px;padding:10px 20px;font-size:13.5px;font-weight:700;cursor:pointer;
+  font-family:var(--sans);transition:filter .15s;
+}
+.sim-btns .wa{background:#E9EEE1;color:var(--deep)}
+.sim-btns .wb{background:#335E4B;color:#fff}
+.sim-btns .reset{background:transparent;border:1px solid rgba(255,255,255,.3);color:#C4D3C7}
+.sim-btns button:hover{filter:brightness(1.12)}
+.sim-log{margin-top:14px;font-size:12px;color:#9DB5A6;max-height:96px;overflow-y:auto;border-top:1px dashed rgba(255,255,255,.15);padding-top:10px}
+.sim-log div{margin-bottom:3px}
+
+/* ============ 作业 ============ */
+.hw{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin:34px 0}
+.hw h3{font-family:var(--serif);font-size:19px;color:var(--deep);margin-bottom:6px}
+.hw .hw-lead{font-size:13.5px;color:var(--ink-3);margin-bottom:16px}
+.hw-item{display:flex;gap:13px;padding:13px 0;border-top:1px dashed var(--line);cursor:pointer;align-items:flex-start}
+.hw-item:first-of-type{border-top:none}
+.hw-item input{margin-top:5px;width:17px;height:17px;accent-color:var(--ball-deep);flex-shrink:0;cursor:pointer}
+.hw-item .ht{font-size:14.5px}
+.hw-item.done .ht{color:var(--ink-3);text-decoration:line-through}
+.hw-item .hh{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+.hw-progress{font-size:12.5px;color:var(--deep-2);font-weight:600;margin-top:12px}
+
+/* ============ 测验 ============ */
+.quiz{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;margin:20px 0 10px}
+.quiz h3{font-family:var(--serif);font-size:19px;color:var(--deep);display:flex;align-items:center;gap:10px}
+.quiz .q-lead{font-size:13px;color:var(--ink-3);margin-bottom:18px}
+.q-item{padding:18px 0;border-top:1px dashed var(--line)}
+.q-item:first-of-type{border-top:none;padding-top:4px}
+.q-stem{font-weight:700;font-size:15px;margin-bottom:11px}
+.q-stem .qn{color:var(--ball-deep);font-family:var(--serif);margin-right:8px}
+.q-opt{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border:1.5px solid var(--line);
+  border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:14px;transition:all .15s;background:#FCFDF9;
+}
+.q-opt:hover{border-color:var(--ball-deep)}
+.q-opt .key{
+  width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink-3);flex-shrink:0;font-size:12px;
+  display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ink-2);
+}
+.q-opt.sel{border-color:var(--deep);background:var(--deep);color:#fff}
+.q-opt.sel .key{border-color:var(--ball);color:var(--ball)}
+.q-opt.right{border-color:var(--right);background:#EEF6F0}
+.q-opt.right .key{background:var(--right);border-color:var(--right);color:#fff}
+.q-opt.wrong{border-color:var(--wrong);background:#FAEEEA}
+.q-opt.wrong .key{background:var(--wrong);border-color:var(--wrong);color:#fff}
+.q-opt.locked{pointer-events:none}
+.q-exp{display:none;font-size:13px;background:#F6F8F0;border-radius:8px;padding:11px 14px;margin-top:8px;color:var(--ink-2);line-height:1.65}
+.q-exp.show{display:block}
+.q-exp b{color:var(--deep)}
+.quiz-actions{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.quiz-score{font-size:14px;font-weight:700}
+.quiz-score.pass{color:var(--right)}
+.quiz-score.fail{color:var(--wrong)}
+
+/* 阶段切换 */
+.stage-nav{display:flex;justify-content:space-between;gap:14px;margin-top:40px}
+.stage-nav a,.stage-nav button{
+  font-family:var(--sans);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;
+  border:1.5px solid var(--deep);background:#fff;color:var(--deep);padding:11px 22px;border-radius:99px;
+}
+.stage-nav .next{background:var(--deep);color:#fff}
+.stage-nav .next:hover{background:var(--deep-2)}
+.stage-nav [disabled]{opacity:.4;pointer-events:none}
+
+/* ============ 结业考试 ============ */
+.final-hero{background:linear-gradient(135deg,var(--deep) 0%,var(--deep-3) 100%);color:#fff;border-radius:22px;padding:46px 44px;margin-bottom:34px;position:relative;overflow:hidden}
+.final-hero h2{font-family:var(--serif);font-size:32px;margin-bottom:10px}
+.final-hero p{color:#C4D3C7;max-width:600px;font-size:14.5px}
+.final-meta{display:flex;gap:28px;margin:20px 0 24px;flex-wrap:wrap}
+.final-meta div{font-size:13.5px;color:#C4D3C7}
+.final-meta b{display:block;font-family:var(--serif);font-size:26px;color:var(--ball)}
+.exam-bar{position:sticky;top:0;background:var(--paper);padding:14px 0;border-bottom:1px solid var(--line);z-index:10;display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:600;color:var(--deep)}
+.cert{
+  background:#fff;border:3px double var(--gold);border-radius:14px;padding:44px 40px;text-align:center;margin:24px 0;
+  background-image:radial-gradient(circle at 50% 0,rgba(184,137,59,.08),transparent 60%);
+}
+.cert .ck{font-family:var(--serif);letter-spacing:6px;font-size:13px;color:var(--gold);margin-bottom:14px}
+.cert h3{font-family:var(--serif);font-size:28px;color:var(--deep);margin-bottom:10px}
+.cert .line{width:70px;height:2px;background:var(--gold);margin:16px auto}
+.cert p{font-size:14px;color:var(--ink-2);max-width:480px;margin:0 auto 8px}
+.cert .score-big{font-family:var(--serif);font-size:44px;font-weight:900;color:var(--deep);margin:10px 0}
+
+/* 术语词典 */
+.glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.gloss-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:13.5px}
+.gloss-item b{display:block;color:var(--deep);font-size:14px;margin-bottom:3px}
+.gloss-item span{color:var(--ink-2)}
+
+/* 资源卡 */
+.res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.res{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.res .plat{font-size:11.5px;font-weight:700;letter-spacing:2px;color:#fff;background:var(--deep-2);display:inline-block;padding:3px 10px;border-radius:99px;margin-bottom:9px}
+.res.xhs .plat{background:var(--clay)}
+.res h4{font-size:15px;font-family:var(--serif);font-weight:700;color:var(--deep)}
+.res p{font-size:13px;color:var(--ink-2);margin-top:5px}
+.res .watch{font-size:12.5px;color:var(--ball-deep);font-weight:600;margin-top:7px;display:block}
+
+.progress-io{margin-top:44px;border:1px dashed var(--deep);border-radius:14px;padding:16px 18px;background:#F6F9F1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.progress-io span{font-size:13px;color:var(--ink-2);line-height:1.6;flex:1;min-width:220px}
+.pio-row{display:flex;gap:10px;flex-shrink:0}
+.pio-btn{border:1.5px solid var(--deep);background:#fff;color:var(--deep);border-radius:99px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--sans)}
+.pio-btn:hover{background:var(--deep);color:var(--ball)}
+footer.foot{text-align:center;color:var(--ink-3);font-size:12.5px;padding:30px 0 0;border-top:1px solid var(--line);margin-top:50px}
+
+/* ============ 响应式 ============ */
+@media (max-width:960px){
+  .sidebar{transform:translateX(-100%);transition:transform .28s;box-shadow:0 0 40px rgba(0,0,0,.3)}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-mask.show{display:block}
+  .main{margin-left:0}
+  .mobile-top{display:flex}
+  .wrap{padding:34px 20px 90px}
+  .hero{padding:36px 26px}
+  .hero h2{font-size:29px}
+  .path-grid,.res-grid,.glossary{grid-template-columns:1fr}
+  .how{grid-template-columns:1fr}
+  .stage-head h2{font-size:26px}
+  .ladder .rung{min-width:74px;margin-right:16px}
+  .ladder .rung::after{right:-15px;width:13px}
+  .tier .lab{width:86px}
+  .tier .pts{width:70px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ===== 侧栏导航 ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-row">
+        <svg class="brand-ball" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#D9E257" stroke="#123C2C" stroke-width="2"/><path d="M4 18 C14 22,14 34,4 30" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M44 18 C34 22,34 34,44 30" fill="none" stroke="#fff" stroke-width="2.4"/></svg>
+        <div><h1>网球观赛课堂</h1><p>WATCH · READ · ENJOY</p></div>
+      </div>
+    </div>
+    <div class="progress-mini">
+      <div class="bar"><i id="globalBar"></i></div>
+      <span id="globalText">学习进度 0%</span>
+    </div>
+    <nav class="nav" id="nav"></nav>
+  </aside>
+  <div class="sidebar-mask" id="mask"></div>
+
+  <div class="main">
+    <div class="mobile-top">
+      <button id="menuBtn" aria-label="目录">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <span class="t">网球观赛课堂</span>
+    </div>
+    <div class="wrap" id="app"></div>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   状态与存储
+================================================================ */
+var STORE_KEY='tennis-class-progress-v1';
+var STORE_BAK=STORE_KEY+'.bak';   // 备份存档：主存档损坏/被清理时兜底，避免进度一夜清零
+var STORE_VER=1;
+function defaultState(){return {unlocked:1,quiz:{},hw:{},finalBest:null,finalPassed:false,lastView:null};}
+function safeParse(s){try{return JSON.parse(s);}catch(e){return null;}}
+/* 健壮合并：字段逐个校验，脏数据/缺字段都能回退到安全值 */
+function mergeState(saved){
+  var base=defaultState();
+  if(!saved||typeof saved!=='object')return base;
+  if(Number.isInteger(saved.unlocked)&&saved.unlocked>=1&&saved.unlocked<=7)base.unlocked=saved.unlocked;
+  if(saved.quiz&&typeof saved.quiz==='object')base.quiz=saved.quiz;
+  if(saved.hw&&typeof saved.hw==='object')base.hw=saved.hw;
+  if(typeof saved.finalBest==='number')base.finalBest=saved.finalBest;
+  if(saved.finalPassed===true)base.finalPassed=true;
+  if(typeof saved.lastView==='string')base.lastView=saved.lastView;
+  return base;
+}
+function loadState(){
+  var main=safeParse(localStorage.getItem(STORE_KEY));
+  if(!main)main=safeParse(localStorage.getItem(STORE_BAK)); // 主存档缺失/损坏 → 回退备份
+  return mergeState(main);
+}
+var STATE=loadState();
+function saveState(){
+  try{
+    STATE.v=STORE_VER;STATE.savedAt=new Date().toISOString();
+    var raw=JSON.stringify(STATE);
+    localStorage.setItem(STORE_KEY,raw);
+    localStorage.setItem(STORE_BAK,raw); // 主备双写
+  }catch(e){}
+}
+/* ---- 纯 UTF-8 Base64（不依赖 btoa/Buffer，浏览器与测试环境一致） ---- */
+function toUtf8(str){var b=[];for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);
+  if(c<0x80)b.push(c);
+  else if(c<0x800)b.push(0xc0|(c>>6),0x80|(c&63));
+  else if(c>=0xD800&&c<=0xDBFF){var c2=str.charCodeAt(++i);var cp=0x10000+((c-0xD800)<<10)+(c2-0xDC00);
+    b.push(0xf0|(cp>>18),0x80|((cp>>12)&63),0x80|((cp>>6)&63),0x80|(cp&63));}
+  else b.push(0xe0|(c>>12),0x80|((c>>6)&63),0x80|(c&63));}return b;}
+function fromUtf8(b){var s='',i=0;
+  while(i<b.length){var c=b[i];
+    if(c<0x80){s+=String.fromCharCode(c);i++;}
+    else if(c>>5===6){s+=String.fromCharCode(((c&31)<<6)|(b[i+1]&63));i+=2;}
+    else if(c>>4===14){s+=String.fromCharCode(((c&15)<<12)|((b[i+1]&63)<<6)|(b[i+2]&63));i+=3;}
+    else{var cp=((c&7)<<18)|((b[i+1]&63)<<12)|((b[i+2]&63)<<6)|(b[i+3]&63);cp-=0x10000;
+      s+=String.fromCharCode(0xD800+(cp>>10),0xDC00+(cp&1023));i+=4;}}return s;}
+var B64K='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+function b64encode(str){var b=toUtf8(str),o='';for(var i=0;i<b.length;i+=3){var n=(b[i]<<16)|((b[i+1]||0)<<8)|(b[i+2]||0);
+  o+=B64K[(n>>18)&63]+B64K[(n>>12)&63]+(i+1<b.length?B64K[(n>>6)&63]:'=')+(i+2<b.length?B64K[n&63]:'=');}return o;}
+function b64decode(s){s=String(s).replace(/[^A-Za-z0-9+/]/g,'');var b=[];
+  for(var i=0;i<s.length;i+=4){var n=(B64K.indexOf(s[i])<<18)|(B64K.indexOf(s[i+1])<<12)|((s[i+2]?B64K.indexOf(s[i+2]):0)<<6)|(s[i+3]?B64K.indexOf(s[i+3]):0);
+    b.push((n>>16)&255);if(s[i+2]&&s[i+2]!=='=')b.push((n>>8)&255);if(s[i+3]&&s[i+3]!=='=')b.push(n&255);}return fromUtf8(b);}
+/* ---- 可单测的核心逻辑 ---- */
+var AppCore={};
+AppCore.recordStageQuiz=function(state,stageId,stageIndex,correct,total,sel){
+  var score=Math.round(correct/total*100),pass=score>=80;
+  state.quiz[stageId]={score:score,passed:pass,sel:sel||{}};
+  if(pass&&stageIndex<6)state.unlocked=Math.max(state.unlocked,stageIndex+1);
+  return {score:score,passed:pass};
+};
+AppCore.exportProgress=function(state){
+  var pick={v:STORE_VER,unlocked:state.unlocked,quiz:state.quiz,hw:state.hw,
+    finalBest:state.finalBest,finalPassed:state.finalPassed,lastView:state.lastView};
+  return 'TENNIS1:'+b64encode(JSON.stringify(pick));
+};
+AppCore.importProgress=function(code,state){
+  try{
+    if(typeof code!=='string'||code.indexOf('TENNIS1:')!==0)return {ok:false,msg:'bad-code'};
+    var obj=safeParse(b64decode(code.slice(7)));
+    var m=mergeState(obj);
+    state.unlocked=m.unlocked;state.quiz=m.quiz;state.hw=m.hw;
+    state.finalBest=m.finalBest;state.finalPassed=m.finalPassed;state.lastView=m.lastView;
+    saveState();return {ok:true};
+  }catch(e){return {ok:false,msg:String(e)};}
+};
+
+/* 工具 */
+function $(s,r){return (r||document).querySelector(s);}
+function $all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return s;}
+
+/* 导航元数据 */
+var NAV=[
+  {id:'home',no:'00',name:'学习地图',sub:'总览与使用方法'},
+  {id:'s1',no:'01',name:'计分系统',sub:'看懂记分牌'},
+  {id:'s2',no:'02',name:'发球与对局',sub:'一分如何产生'},
+  {id:'s3',no:'03',name:'场地与四大满贯',sub:'硬地·红土·草地'},
+  {id:'s4',no:'04',name:'赛事体系与排名',sub:'ATP/WTA与签表'},
+  {id:'s5',no:'05',name:'战术看懂比赛',sub:'读懂场上博弈'},
+  {id:'s6',no:'06',name:'进阶观赛手册',sub:'数据·礼仪·资源'}
+];
+
+var STAGES=[
+{
+  id:'s1', no:'01', title:'计分系统：看懂记分牌', sub:'分 · 局 · 盘 · 比赛',
+  goal:'学完后你能独立读懂任何一场网球转播的记分牌，知道 15-30、deuce、AD、抢七、7-6(5) 分别是什么意思，并能向朋友解释一局比赛为什么会"越打越久"。',
+  html:`
+  <div class="block">
+    <h3>一、网球比赛的四层结构：分 → 局 → 盘 → 比赛</h3>
+    <p>网球不是"谁先到 21 分谁赢"，它是一套嵌套结构，从小到大一共四层：</p>
+    <div class="ladder">
+      <div class="rung"><div class="rv">分 Point</div><div class="rl">最小单位，一球的胜负</div></div>
+      <div class="rung"><div class="rv">局 Game</div><div class="rl">累计"分"赢下一局</div></div>
+      <div class="rung"><div class="rv">盘 Set</div><div class="rl">累计"局"赢下一盘</div></div>
+      <div class="rung"><div class="rv">赛 Match</div><div class="rl">累计"盘"赢得比赛</div></div>
+    </div>
+    <p>转播记分牌上，大数字（如 6-4、3-6）是<strong>已经结束的盘分</strong>；名字旁边跳动的 15、30、40 是<strong>当前这一局里的分</strong>。看懂这两层，你就超过了一半"看热闹"的观众。</p>
+  </div>
+
+  <div class="block">
+    <h3>二、一局之内：为什么是 0、15、30、40？</h3>
+    <p>同一局中，赢球的计分不是 1、2、3，而是一套古老的叫法：</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>赢下的球数</th><th>记分牌显示</th><th>英文叫法</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td>0 球</td><td>0（显示为 Love）</td><td class="en">love</td><td>零分</td></tr>
+        <tr><td>第 1 球</td><td>15</td><td class="en">fifteen</td><td>—</td></tr>
+        <tr><td>第 2 球</td><td>30</td><td class="en">thirty</td><td>—</td></tr>
+        <tr><td>第 3 球</td><td>40</td><td class="en">forty</td><td>本应是 45，后来为播报顺口简化为 40</td></tr>
+        <tr><td>第 4 球</td><td>Game</td><td class="en">game</td><td>赢下这一局</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout">
+      <span class="ct">冷知识 · 可以拿去聊天</span>
+      主流说法认为，这套计分源自中世纪用<strong>时钟表盘计分</strong>：每赢一球拨针走一刻钟（15、30、45、60 回到整点=赢局）。零分读作 <span class="en">love</span>，一说来自法语 <span class="en">l'œuf</span>（蛋），形容 0 长得像蛋——和中文"考了个鸭蛋"异曲同工。
+    </div>
+    <h4>关键规则：40 平之后必须净胜 2 分</h4>
+    <p>如果双方都拿到 3 球，比分来到 <strong>40-40</strong>，叫做 <span class="term">平分（Deuce，读作"丢斯"）</span>。从平分开始，<strong>必须有人连赢 2 球才能结束这一局</strong>：</p>
+    <ul>
+      <li>平分后赢一球 → <span class="term">占先（Advantage，简称 AD）</span>，记分牌显示 "Ad-40" 或 "40-Ad"，意思是"再赢一球就拿下"；</li>
+      <li>占先一方再赢 → 赢下本局；占先一方输球 → 比分<strong>重新回到平分</strong>，如此循环，直到有人连拿 2 分。</li>
+    </ul>
+    <p>所以一局球可能 4 球速胜，也可能在 deuce 和 AD 之间反复拉锯——这正是网球张力的来源之一。</p>
+  </div>
+
+  <div class="block">
+    <h3>三、一盘之内：6 局取胜，但要净胜 2 局</h3>
+    <ul>
+      <li>先赢满 <strong>6 局</strong>、且领先对手<strong>至少 2 局</strong>的一方赢下这一盘，例如 6-3、6-4；</li>
+      <li>打到 <strong>5-5</strong> 时，需要有人连拿两局到 7-5 才结束；</li>
+      <li>如果战成 <strong>6-6</strong>，则进入特殊的一局——<span class="term">抢七（Tiebreak）</span>。</li>
+    </ul>
+    <h4>抢七 Tiebreak：用"1、2、3"计分的加速局</h4>
+    <p>抢七局内部不再用 15/30/40，而是直接数 1、2、3……规则要点：</p>
+    <ol>
+      <li><strong>先得到 7 分、且净胜 2 分</strong>者赢下抢七，进而以 7-6 赢下这一盘；</li>
+      <li>打到 6-6 后同样要净胜 2 分，于是可能出现 8-6、12-10 甚至更高的比分；</li>
+      <li>第 1 分由本该发球的人发，<strong>之后双方轮流各发 2 分</strong>（因为抢七比分长，这样更公平）；</li>
+      <li>双方分数相加每达到 6 分或 6 的倍数（6、12、18……）时<strong>交换场地</strong>；</li>
+      <li>抢七结束后，下一盘的第一局由<strong>抢七的先发球者的对手</strong>来发（"抢七接发者下盘先发"）。</li>
+    </ol>
+    <div class="callout tip">
+      <span class="ct">记分牌读法</span>
+      <strong>7-6(5)</strong> 表示：这一盘打到抢七，赢方 7 局、输方 6 局，括号里的 5 是<strong>抢七局内输方拿到的小分</strong>（即抢七小分 7-5）。看到括号数字，就知道这盘打了抢七、过程多胶着。
+    </div>
+    <h4>新规：决胜盘 6-6 之后统一"抢十"</h4>
+    <p>早年四大满贯决胜盘规则各不相同：温网要无限长盘（曾打出 70-68），美网却直接抢七。<strong>2023 年起四大满贯统一</strong>：任何一盘（包括决胜盘）打到 6-6，都打一场<strong>先到 10 分、净胜 2 分的"抢十"（Champions Tiebreak）</strong>。这既保留戏剧性，又避免比赛打到深夜、透支球员。</p>
+  </div>
+
+  <div class="block">
+    <h3>四、整场比赛：三盘两胜与五盘三胜</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>赛事类型</th><th>赛制</th><th>最多打几盘</th></tr></thead>
+      <tbody>
+        <tr><td>大满贯男单（澳网/法网/温网/美网）</td><td><strong>五盘三胜</strong>（Best of 5）</td><td>5 盘</td></tr>
+        <tr><td>大满贯女单、绝大多数巡回赛男女单</td><td><strong>三盘两胜</strong>（Best of 3）</td><td>3 盘</td></tr>
+        <tr><td>双打</td><td>通常三盘两胜，决胜盘常以抢十代替</td><td>3 盘</td></tr>
+      </tbody>
+    </table></div>
+    <p>男子大满贯允许打到第五盘，是对体能与意志的终极考验，所以"五盘大战"总是名场面的高频产地。比分 <strong>3-1</strong> 表示打了四盘、胜者拿下其中三盘；<strong>2-1</strong> 则是三盘鏖战。</p>
+    <div class="callout warn">
+      <span class="ct">最容易混的三个词，一次分清</span>
+      <strong>盘点 Set Point</strong>：再赢一分就赢下这一盘；<strong>赛点 Match Point</strong>：再赢一分就赢得整场比赛；<strong>冠军点 Championship Point</strong>：决赛中的赛点，赢下即夺冠。赛点一定同时是盘点，盘点不一定是赛点。
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>五、动手玩：一局计分模拟器</h3>
+    <p>点按钮模拟两位球员得分，观察比分如何沿 Love→15→30→40→Deuce→AD 推进，重点体会"40 平后净胜 2 分"。玩熟后再试抢七模拟器。</p>
+    <div class="sim" id="simGame"></div>
+    <div class="sim" id="simTie"></div>
+  </div>
+  `,
+  homework:[
+    {t:'打开任意一场网球比赛集锦或直播，对着记分牌连续读出 3 局比分，分清"盘分"和"局内小分"。',h:'可在 B 站搜"网球经典比赛 高清"，暂停在任意比分画面自测。'},
+    {t:'用模拟器各打出一次：① 40-0 后连丢 4 分被逆转；② 经历至少 2 次 deuce 才结束的一局；③ 抢七打到 8-8 之后。',h:'刻意制造平分拉锯，比一路顺风更能理解规则。'},
+    {t:'把"为什么零分叫 love、为什么没有 45"讲给一个完全不懂网球的朋友听，能讲明白就算过关。',h:'输出是最好的输入，讲不清的地方回看第二节。'}
+  ],
+  quiz:[
+    {q:'一局比赛中，比分 40-40 的标准叫法是什么？',opts:['平分 Deuce','占先 Advantage','抢七 Tiebreak','Love Game'],a:0,exp:'40-40 叫平分 Deuce；之后需要净胜 2 分，赢一球者占先（AD）。'},
+    {q:'比分显示 7-6(4)，括号里的 4 代表什么？',opts:['输方在抢七局中拿到 4 分','赢方赢了 4 盘','比赛打了 4 个小时','第四盘比分'],a:0,exp:'括号是抢七小分：该盘 6-6 后进入抢七，赢方 7 分、输方 4 分，盘分定格 7-6。'},
+    {q:'常规抢七中，一方至少要拿到多少分且净胜 2 分才能获胜？',opts:['5 分','6 分','7 分','10 分'],a:2,exp:'标准抢七先到 7 分且净胜 2 分；6-6 后继续，直到拉开 2 分。决胜盘"抢十"才是先到 10 分。'},
+    {q:'大满贯男子单打采用什么赛制？',opts:['三盘两胜','五盘三胜','七盘四胜','一局定胜负'],a:1,exp:'四大满贯男单为五盘三胜；女单及绝大多数巡回赛为三盘两胜。'},
+    {q:'当前盘分 6-6，按 2023 年起四大满贯统一的新规则，决胜盘会怎么处理？',opts:['无限长盘直到净胜 2 局','直接判平局','打先到 10 分、净胜 2 分的抢十','重赛一盘'],a:2,exp:'2023 年起四大满贯统一：任何一盘 6-6 后打抢十（先到 10 分、净胜 2 分），终结了过去各满贯规则不一的局面。'}
+  ]
+},
+{
+  id:'s2', no:'02', title:'发球与对局：一分如何产生', sub:'一发 · 双误 · 保发破发',
+  goal:'搞懂每一分的生命周期：谁发球、一发二发怎么回事、什么叫 ACE 和双误、为什么"破发"如此关键。学完后看球时能预判解说口中的"破发点危机"。',
+  html:`
+  <div class="block">
+    <h3>一、一切从发球开始：对角、分区与轮换</h3>
+    <p>每一分都由<strong>发球方</strong>从底线后把球发向对角的发球区开始：</p>
+    <ul>
+      <li>每局第一分从<strong>右区（deuce 区）</strong>发，第二分换到<strong>左区（ad 区）</strong>，之后每分左右交替；</li>
+      <li>球必须越过球网、落在<strong>对角发球区</strong>内（压线算好球）；</li>
+      <li>发球方每局固定，<strong>一局一换</strong>：A 发一局、B 发一局轮流；</li>
+      <li>每盘第 1、3、5……单数局结束后<strong>交换场地</strong>（抢七中按分数换边），兼顾阳光风向公平。</li>
+    </ul>
+    <div class="callout">
+      <span class="ct">为什么发球方是"占优势的一方"</span>
+      发球是网球里唯一完全由自己掌控、不受对手干扰的一击：可以主动选择力量、旋转、落点。职业比赛发球方直接得分或掌握主动的比例很高，所以"保住自己的发球局"是基本盘，"破掉对手的发球局"才是进攻成果。
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>二、一发与二发：两次机会，双误即失分</h3>
+    <p>每一分发球方有<strong>两次发球机会</strong>，这是新手最需要建立的概念：</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>情况</th><th>术语</th><th>后果</th></tr></thead>
+      <tbody>
+        <tr><td>第一次发球出界/下网</td><td class="term">一发失误（Fault）</td><td>不丢分，还有第二次机会</td></tr>
+        <tr><td>第二次发球再失误</td><td class="term">双误（Double Fault）</td><td><strong>直接丢掉这一分</strong></td></tr>
+        <tr><td>发球直接得分、对手连球都没碰到</td><td class="term">ACE 球</td><td>发球方直接得分，最涨气势</td></tr>
+        <tr><td>发球时脚踩线或踏进场地</td><td class="term">脚误（Foot Fault）</td><td>等同于一次发球失误</td></tr>
+      </tbody>
+    </table></div>
+    <p>所以你会看到：一发普遍凶狠（拼 ACE 和主动），二发明显保守（<strong>绝不敢再失误</strong>，但也容易被对手抓住进攻）。"二发被猛攻"是网球最经典的攻防桥段之一。</p>
+    <div class="callout warn">
+      <span class="ct">规则更新 · 2025 赛季起取消"擦网重发"</span>
+      过去发球擦到网带、但落进有效区要喊 <span class="term">Let</span> 重发。<strong>自 2025 赛季起，ATP、WTA 巡回赛及四大满贯等职业赛事取消 Let 规则</strong>：发球擦网进区后比赛继续、不再重发，以减少打断、加快节奏。看老比赛听到 "let, first serve" 不要困惑，那是旧规则。
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>三、一分怎么结束：制胜分与失误</h3>
+    <ul>
+      <li><span class="term">制胜分 Winner</span>：打出的球对手<strong>连碰都碰不到</strong>（或勉强碰到也无法回球过网），干净利落得分；</li>
+      <li><span class="term">非受迫性失误 UE（Unforced Error）</span>：在没有受到对手压迫的情况下自己把球打飞/下网，相当于"白送一分"；</li>
+      <li><span class="term">受迫性失误</span>：被对手高质量击球逼到、实在救不回，账更多算在进攻方头上；</li>
+      <li>回合球（Rally）中，谁先失误或被打出制胜分，谁输掉这一分。</li>
+    </ul>
+    <p>看球时可以同时数两位球员的制胜分和 UE：<strong>制胜分多 = 进攻锋利；UE 多 = 状态粗糙</strong>。技术统计页面我们在第六阶段细讲。</p>
+  </div>
+
+  <div class="block">
+    <h3>四、保发与破发：看懂比赛的"胜负货币"</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>概念</th><th>含义</th><th>观赛意义</th></tr></thead>
+      <tbody>
+        <tr><td class="term">保发 Hold</td><td>赢下自己的发球局</td><td>本分，所有人都该做到</td></tr>
+        <tr><td class="term">破发 Break</td><td>赢下对手的发球局</td><td>打破均势，盘分领先的主要来源</td></tr>
+        <tr><td class="term">破发点 Break Point</td><td>再赢一分就能破发的时刻</td><td>一局中最紧张的节点</td></tr>
+        <tr><td class="term">回破 Break Back</td><td>刚被破发后立刻破回对手</td><td>扭转气势的关键反击</td></tr>
+      </tbody>
+    </table></div>
+    <p>一盘棋的典型剧本是这样的：双方各自保发，比分 3-3 僵持；A 在 B 的发球局逼出破发点并兑现，4-3 领先；之后 A 只需稳稳保住自己的发球局，就可能以 6-4 拿下整盘。</p>
+    <div class="callout tip">
+      <span class="ct">新手观赛心法</span>
+      不用盯着每一球的精彩程度，先盯<strong>比分板上谁的发球局、当前是不是破发点</strong>。听到解说突然提高音量，十有八九是出现了破发点/盘点/赛点——你会立刻明白紧张感从何而来。
+    </div>
+    <h4>破发点的几种"倍数"形态</h4>
+    <p>接发方 40-0 领先时手握三个破发点，叫"三个破发点"；0-40 落后的发球方若连续救回，叫"挽救破发点"。一口气救回多个破发点保发，往往是比赛气势反转的开始。</p>
+  </div>
+
+  <div class="block">
+    <h3>五、一局球的完整生命周期（串起来看）</h3>
+    <ol>
+      <li>A 开始发球，右区一发：出界 → 一发失误；二发进区，回合开始；</li>
+      <li>双方底线相持 5 拍，B 打出制胜分 → B 15-0 领先；</li>
+      <li>左区 A 发球，ACE！→ 15-15；</li>
+      <li>之后比分走到 40-40 → Deuce；</li>
+      <li>A 赢球占先（Ad-40），再赢一球 → A 保发成功，局分改写；</li>
+      <li>双方交换场地，轮到 B 的发球局，循环往复。</li>
+    </ol>
+    <p>把这条链路在真实比赛里对照看一两局，规则就会从"知识点"变成"直觉"。</p>
+  </div>
+  `,
+  homework:[
+    {t:'看完整一盘比赛，拿张纸记录：双方各自保发几局、在哪一局出现破发、破发点出现了几次、挽救了几个。',h:'重点听解说喊"破发点"的瞬间，回看比分板验证。'},
+    {t:'统计一位球员一盘内的一发进球率、ACE 数和双误数，感受"一发凶、二发稳"的策略。',h:'转播技术统计页或赛后技术统计都有这些数据。'},
+    {t:'用自己的话解释：为什么职业比赛里"被破发一个发球局"往往就足以输掉一整盘？',h:'提示：结合"发球方优势"和一盘只需 6 局来推理。'}
+  ],
+  quiz:[
+    {q:'发球方一发失误后，会发生什么？',opts:['直接丢掉这一分','交换发球权','还有二发机会，不丢分','本局直接判负'],a:2,exp:'一发失误不丢分，还有第二次发球；二发再失误才构成双误、丢掉这一分。'},
+    {q:'ACE 球的准确定义是什么？',opts:['发球时速超过 200 公里','发球直接得分且接发方没有触到球','发球擦网后得分','二发直接得分'],a:1,exp:'ACE 指发球直接得分、对手球拍未触球；和时速没有必然门槛。'},
+    {q:'"破发"是指什么？',opts:['发球方保住自己的发球局','接发方赢下对手的发球局','发球时双误','抢七获胜'],a:1,exp:'破发（Break）= 接发一方拿下发球方的发球局，是建立盘分优势的主要方式。'},
+    {q:'比分 0-40 时，落后的发球方面临什么局面？',opts:['三个破发点','一个盘点','已经输掉本局','双方平分'],a:0,exp:'0-40 意味着接发方再赢任意一分即破发，发球方面临三个破发点，需要连追五分才能保发。'},
+    {q:'关于 2025 赛季起的 Let（擦网重发）新规，正确的是？',opts:['仍然必须重发','职业赛事取消 Let，擦网进区后比赛继续','只有一发擦网重发','只有大满贯保留重发'],a:1,exp:'2025 赛季起 ATP/WTA 及大满贯等职业赛事统一取消发球擦网重发，擦网进区直接成为活球。'}
+  ]
+},
+{
+  id:'s3', no:'03', title:'场地与四大满贯', sub:'硬地 · 红土 · 草地',
+  goal:'理解三种场地如何改变球速、弹跳和打法风格，记住四大满贯的时间、地点、场地与文化标签，以后看到任何比赛画面都能立刻判断"这是什么场地、谁会占优"。',
+  html:`
+  <div class="block">
+    <h3>一、场地决定打法：三种表面的物理差异</h3>
+    <p>网球是极少数同一项运动在三种完全不同表面进行的项目。球与地面的摩擦、能量损耗不同，比赛就像换了个运动：</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>维度</th><th><span class="dot" style="background:var(--hard)"></span>硬地 Hard</th><th><span class="dot" style="background:var(--clay)"></span>红土 Clay</th><th><span class="dot" style="background:var(--grass)"></span>草地 Grass</th></tr></thead>
+      <tbody>
+        <tr><td>表面材质</td><td>沥青/水泥上铺丙烯酸涂层</td><td>碾碎的砖粉、页岩分层铺压</td><td>天然草坪，土壤极紧实</td></tr>
+        <tr><td>球速</td><td>中快，最"标准"</td><td>最慢</td><td>最快</td></tr>
+        <tr><td>弹跳</td><td>规律、高度适中</td><td>高、慢、上旋被放大</td><td>低、快、偶有不规则弹跳</td></tr>
+        <tr><td>回合数</td><td>中等</td><td>最长，多拍拉锯</td><td>最短，几分内结束</td></tr>
+        <tr><td>移动方式</td><td>正常急停变向</td><td>可以<strong>滑步</strong>，鞋底侧滑卸力</td><td>步频快、蹬地谨慎，怕打滑</td></tr>
+        <tr><td>最受益的能力</td><td>全面、发球+底线均衡</td><td>体能、防守、强上旋、耐心</td><td>发球、网前、切削、反应</td></tr>
+        <tr><td>典型代表</td><td>德约科维奇、阿尔卡拉斯（全能）</td><td>纳达尔（"红土之王"）</td><td>费德勒、桑普拉斯</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout">
+      <span class="ct">一条因果链，看懂"场地风格论"</span>
+      红土慢 → 球员有时间到位 → 一击打死很难 → 回合变长 → 体能和耐心决定胜负；草地快 → 反应时间极短 → 发球和网前截击价值被放大 → 比分容易"爆冷"。所以<strong>同两位球员在不同场地相遇，胜负可能完全反过来</strong>，这就是"偏科型球员"和"全能型球员"的分野。
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>二、四大满贯：网球世界的四座圣殿</h3>
+    <p><span class="term">大满贯（Grand Slam）</span>是级别最高、积分和奖金最多、历史最厚重的四项赛事，按每年时间顺序依次为：澳网 → 法网 → 温网 → 美网。单打正赛均为 128 个签位，为期约两周，冠军获得 2000 个排名积分。</p>
+
+    <div class="slam slam-hard">
+      <div class="ph"><img src="assets/ao.jpg" alt="澳网罗德·拉沃尔球场蓝色硬地夜场"><span class="ribbon">澳网 AO · 1 月 · 硬地</span></div>
+      <div class="bd">
+        <h4>澳大利亚网球公开赛 Australian Open</h4>
+        <div class="meta">墨尔本公园 · 中央球场：罗德·拉沃尔球场（可闭合顶棚）</div>
+        <ul>
+          <li>每年 1 月中下旬举行，是<strong>赛季第一项大满贯</strong>，蓝色硬地（Plexicushion），球速中快；</li>
+          <li>正值南半球盛夏，<strong>极端高温</strong>是标志性变量，顶棚关闭后变成"室内赛"；</li>
+          <li>德约科维奇的"后花园"，曾十次夺冠（男子纪录）；夜场氛围热烈，是亚太时区观赛最友好的大满贯。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slam slam-clay">
+      <div class="ph"><img src="assets/rg.jpg" alt="法网菲利普·夏蒂埃球场红土全景"><span class="ribbon">法网 RG · 5–6 月 · 红土</span></div>
+      <div class="bd">
+        <h4>法国网球公开赛 Roland-Garros</h4>
+        <div class="meta">巴黎 · 中央球场：菲利普·夏蒂埃球场</div>
+        <ul>
+          <li>5 月底至 6 月初，<strong>唯一的红土大满贯</strong>，慢速、长回合、五盘鏖战的炼狱；</li>
+          <li>球场标语"胜利属于最坚韧的人"，是对红土精神最好的注脚；</li>
+          <li>纳达尔创纪录地 14 次夺冠，被称为"红土之王"；强上旋左手持拍在红土上优势被放到最大。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slam slam-grass">
+      <div class="ph"><img src="assets/wim.jpg" alt="温布尔登中心球场草地全景"><span class="ribbon">温网 Wim · 6–7 月 · 草地</span></div>
+      <div class="bd">
+        <h4>温布尔登网球锦标赛 Wimbledon</h4>
+        <div class="meta">伦敦全英俱乐部 · 中央球场（可闭合顶棚）</div>
+        <ul>
+          <li><strong>历史最悠久</strong>（创办于 1877 年），唯一的草地大满贯，6 月底至 7 月初举行；</li>
+          <li>传统礼仪最严苛：球员<strong>几乎必须全白着装</strong>，观众吃草莓奶油，皇室包厢致意；</li>
+          <li>伦敦多雨是经典变量（因此修建了可开合顶棚）；低弹跳、快节奏，发球上网的传统舞台。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slam slam-hard">
+      <div class="ph"><img src="assets/uso.jpg" alt="美网阿瑟·阿什球场夜场"><span class="ribbon">美网 USO · 8–9 月 · 硬地</span></div>
+      <div class="bd">
+        <h4>美国网球公开赛 US Open</h4>
+        <div class="meta">纽约法拉盛 · 中央球场：阿瑟·阿什球场（约 2.3 万座，全球最大网球场）</div>
+        <ul>
+          <li>8 月底至 9 月初，每年<strong>最后一项大满贯</strong>，硬地球速偏快；</li>
+          <li><strong>夜场文化</strong>与喧闹的纽约观众是它的标志，娱乐感最强；</li>
+          <li>长期是奖金最高的大满贯之一，也是最早实现男女单打同工同酬、最早使用鹰眼回放的大满贯。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>三、一张表记住四大满贯</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>大满贯</th><th>时间</th><th>城市</th><th>场地</th><th>记忆标签</th></tr></thead>
+      <tbody>
+        <tr><td><strong>澳网</strong></td><td>1 月</td><td>墨尔本</td><td>硬地（蓝）</td><td>开年大戏、高温、夜场</td></tr>
+        <tr><td><strong>法网</strong></td><td>5–6 月</td><td>巴黎</td><td>红土</td><td>慢速鏖战、纳达尔、坚韧</td></tr>
+        <tr><td><strong>温网</strong></td><td>6–7 月</td><td>伦敦</td><td>草地</td><td>最古老、全白、雨水、传统</td></tr>
+        <tr><td><strong>美网</strong></td><td>8–9 月</td><td>纽约</td><td>硬地</td><td>收官、夜场、最大球场、喧嚣</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip">
+      <span class="ct">延伸概念</span>
+      一位球员在<strong>同一年连拿四项大满贯</strong>叫"年度全满贯"，职业生涯集齐四项叫"职业全满贯（Career Grand Slam）"，再加上奥运单打金牌叫"金满贯"——都是历史级成就。男子公开赛年代以来仅有罗德拉沃尔达成年度全满贯（1969）。
+    </div>
+  </div>
+  `,
+  homework:[
+    {t:'在 B 站找硬地、红土、草地各一段 10 分钟比赛集锦（可直接搜"法网 多拍""温网 发球上网"），对比同样的击球在三种场地上弹跳高度和回合长度的差别。',h:'记录每种场地你数到的最长回合拍数，差异会非常直观。'},
+    {t:'做一张四大满贯时间轴卡片：月份、城市、场地、一位代表性冠军，贴在手机备忘录里，赛季开始前翻看。',h:'按"澳法温美、硬红草硬"八字口诀先背下来。'},
+    {t:'查清楚你最喜欢的球员在四种场地的生涯胜率（维基百科或 ATP/WTA 官网都有），判断他属于哪种类型。',h:'红土胜率远高于草地=偏慢速底线型，反之亦然。'}
+  ],
+  quiz:[
+    {q:'四种大满贯中，唯一在红土上进行的是？',opts:['澳网','法网','温网','美网'],a:1,exp:'法网（罗兰·加洛斯）是唯一红土大满贯，慢速、长回合，纳达尔曾 14 次夺冠。'},
+    {q:'球速最快、回合通常最短的场地是？',opts:['硬地','红土','草地','地毯'],a:2,exp:'草地表面摩擦小、球速最快、弹跳低，回合短，发球与网前价值最大；地毯场地职业巡回赛已淘汰。'},
+    {q:'历史最悠久、要求球员几乎全白着装的大满贯是？',opts:['澳网','美网','法网','温网'],a:3,exp:'温网创办于 1877 年，传统最严苛：全白着装、草莓奶油、皇室包厢，是唯一草地大满贯。'},
+    {q:'每年时间顺序上第一项和最后一项大满贯分别是？',opts:['澳网、美网','法网、温网','澳网、温网','美网、澳网'],a:0,exp:'年度顺序为澳网（1月）→法网（5-6月）→温网（6-7月）→美网（8-9月）。'},
+    {q:'红土场地上，下列哪种能力最被放大？',opts:['发球一击制胜','强上旋、体能与多拍相持','网前截击反应','平击快攻'],a:1,exp:'红土球慢、弹跳高，强上旋被进一步抬升，一击制胜困难，多拍相持、体能和防守韧性决定胜负。'}
+  ]
+},
+{
+  id:'s4', no:'04', title:'赛事体系与排名', sub:'ATP / WTA · 积分 · 签表',
+  goal:'搞清网球世界一年到头在打哪些比赛、ATP/WTA 是什么、排名积分怎么算、签表里的 Q/WC/种子/QF/SF 都是什么意思。学完后看任何一场比赛都知道它"在整个赛季中的分量"。',
+  html:`
+  <div class="block">
+    <h3>一、谁在管理职业网球：三个组织</h3>
+    <ul>
+      <li><span class="term">ITF 国际网球联合会</span>：制定网球规则，与四大满贯关系紧密，主办团体赛（戴维斯杯、比利·简·金杯）和奥运网球；</li>
+      <li><span class="term">ATP 职业网球联合会</span>：男子职业巡回赛的运营方（成立于 1972 年），负责男子赛事、ATP 排名；</li>
+      <li><span class="term">WTA 女子网球协会</span>：女子巡回赛运营方，1973 年由比利·简·金等先驱推动创立，争取女子赛事同工同酬。</li>
+    </ul>
+    <p>简单记忆：<strong>ITF 管"规则与国家"，ATP/WTA 管"职业巡回赛与个人排名"</strong>，大满贯由 ITF 体系与各国网协共同主办。</p>
+  </div>
+
+  <div class="block">
+    <h3>二、赛事金字塔：级别越高，积分越多</h3>
+    <p>以男子 ATP 为例，从高到低的赛事级别与冠军积分如下（WTA 结构相似：1000/500/250/125）：</p>
+    <div class="tier">
+      <div class="row"><div class="lab">大满贯</div><div class="track"><div class="fill" style="width:100%">四大满贯 · 128 签 · 两周</div></div><div class="pts">冠军 2000 分</div></div>
+      <div class="row"><div class="lab">年终总决赛</div><div class="track"><div class="fill" style="width:82%">仅年度前 8 入围 · 小组+淘汰</div></div><div class="pts">全胜 1500 分</div></div>
+      <div class="row"><div class="lab">ATP1000 大师赛</div><div class="track"><div class="fill" style="width:72%">9 站：印第安维尔斯、迈阿密、蒙特卡洛、马德里、罗马、多伦多/蒙特利尔、辛辛那提、上海、巴黎</div></div><div class="pts">冠军 1000 分</div></div>
+      <div class="row"><div class="lab">ATP500</div><div class="track"><div class="fill" style="width:48%">十余站中型巡回赛</div></div><div class="pts">冠军 500 分</div></div>
+      <div class="row"><div class="lab">ATP250</div><div class="track"><div class="fill" style="width:32%">数量最多的常规巡回赛</div></div><div class="pts">冠军 250 分</div></div>
+      <div class="row"><div class="lab">挑战赛/ITF</div><div class="track"><div class="fill" style="width:18%">年轻球员与复出球员的上升通道</div></div><div class="pts">积分逐级递减</div></div>
+    </div>
+    <div class="callout">
+      <span class="ct">为什么大师赛输球也"很伤"</span>
+      级别越高，每一轮积分都越厚：大满贯亚军有 1300 分、四强 780 分，而 250 赛冠军才 250 分。所以顶尖球员的排名主要靠大满贯和大师赛撑起，这也是为什么高手<strong>必须参加高级别赛事</strong>、冷门出局会导致排名大幅波动。
+    </div>
+    <h4>除巡回赛外，还有两类特殊比赛</h4>
+    <ul>
+      <li><strong>团体赛</strong>：戴维斯杯（男子国家队）、比利·简·金杯（女子，原联合会杯）、联合杯（男女混合）；</li>
+      <li><strong>奥运会</strong>：四年一次，金牌不计常规积分，但代表国家荣誉，集齐四大满贯+奥运金牌即"金满贯"。</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3>三、世界排名是怎么算出来的</h3>
+    <p>ATP/WTA 世界排名本质是"<strong>过去 52 周（一年）内积分的滚动累计</strong>"——拿分满一年后自动扣除，所以球员要不断参赛"保分"：</p>
+    <ul>
+      <li>每站打完按轮次获得对应积分，积分累加决定下周排名；</li>
+      <li>男子 2024 年起实施新体系（OneVision）：排名计入 <strong>18 站成绩</strong>——四大满贯、九站 1000 大师赛<strong>强制计入</strong>（缺赛按 0 分计），再加其他赛事中 5 个最好成绩；</li>
+      <li>排名每周一更新，<strong>世界第一</strong>就是当前积分最高者；"球后/球王周数"是历史地位的重要指标。</li>
+    </ul>
+    <div class="callout warn">
+      <span class="ct">易混：世界第一 ≠ 当下最强 ≠ 大满贯最多</span>
+      世界第一是<strong>过去 52 周稳定累计</strong>的结果，奖励"稳定"；大满贯冠军奖励"两周内巅峰爆发"。有的球员长期世界第一但大满贯寥寥，也有人大满贯众多却很少坐满第一周数——两套评价体系，看球时都值得留意。
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>四、看懂签表：种子、轮次与外卡</h3>
+    <p>开赛前公布的<strong>签表（Draw）</strong>是一张淘汰赛对阵树，这些缩写必须认识：</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>名词/缩写</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td class="term">种子 Seed（如 [1]、[8]）</td><td>按排名预设的高排位球员，签表排布让高手尽量晚相遇，1 号种子为夺冠最大热门</td></tr>
+        <tr><td class="term">R128/R64/R32/R16</td><td>第 1/2/3/4 轮；R16 即 16 强</td></tr>
+        <tr><td class="term">QF</td><td>四分之一决赛（Quarter-final），即八强战</td></tr>
+        <tr><td class="term">SF</td><td>半决赛（Semi-final），四强战</td></tr>
+        <tr><td class="term">F</td><td>决赛（Final）</td></tr>
+        <tr><td class="term">Q（Qualifier）</td><td>通过资格赛打进正赛的球员</td></tr>
+        <tr><td class="term">WC（Wildcard）</td><td>外卡：组委会破格邀请，常见于本土新星或伤愈复出的名将</td></tr>
+        <tr><td class="term">LL（Lucky Loser）</td><td>幸运落败者：资格赛最后一轮输球、但因正赛有人退赛而递补进正赛</td></tr>
+        <tr><td class="term">w/o、r、d</td><td>赛前弃权不战而胜 / 比赛中退赛 / 伤病弃赛</td></tr>
+      </tbody>
+    </table></div>
+    <p>128 人单打签表要连赢 <strong>7 场</strong>才能夺冠。所谓"黑马之旅"，就是低排名或资格赛球员连克高种子一路深走；"死亡之区"则指签表上半区/下半区里高手扎堆的一侧。</p>
+  </div>
+
+  <div class="block">
+    <h3>五、一个赛季的节奏</h3>
+    <p>职业赛季大致从每年 1 月澳网开始，11 月以年终总决赛收官：澳网（硬地）→ 春季硬地与红土热身 → 法网（红土）→ 草地赛季 → 温网（草地）→ 夏季硬地（含美网系列赛）→ 美网 → 亚洲赛季（含上海大师赛）→ 欧洲室内硬地 → 年终总决赛。<strong>跟着场地切换看赛季，你会看懂球员为什么要"季节性调整状态"。</strong></p>
+  </div>
+  `,
+  homework:[
+    {t:'打开 ATP/WTA 官网当前世界排名前 20，记下他们的积分；再查最近一站比赛的签表，找出所有种子、Q 和 WC 球员。',h:'观察前 8 与第 9–20 名之间的积分断层，理解"顶尖"的门槛。'},
+    {t:'选一位球员，在 ATP/WTA 官网查他今年的参赛计划与保分压力：去年哪个赛事拿了高分，今年是否需要回去卫冕？',h:'"卫冕失败会掉排名"的机制，看懂后就理解了球员的赛程取舍。'},
+    {t:'把一张大满贯签表从决赛倒推回第一轮，数清楚夺冠需要连赢几场、每一轮的正式名称。',h:'答案是 7 场：R128→R64→R32→R16→QF→SF→F。'}
+  ],
+  quiz:[
+    {q:'男子职业巡回赛（ATP 赛事、ATP 排名）由哪个组织运营？',opts:['ITF','ATP','WTA','国际奥委会'],a:1,exp:'ATP（职业网球联合会）运营男子巡回赛与排名；WTA 对应女子；ITF 主管规则、团体赛与大满贯体系。'},
+    {q:'下列赛事中冠军积分最高的是？',opts:['ATP250','ATP500','ATP1000 大师赛','大满贯'],a:3,exp:'大满贯冠军 2000 分，高于大师赛的 1000、500 赛的 500 和 250 赛的 250。'},
+    {q:'签表里 "QF" 指的是哪一轮？',opts:['16 强战','八强战（四分之一决赛）','四强战（半决赛）','决赛'],a:1,exp:'QF=Quarter-final 四分之一决赛，即八强战；SF 是半决赛，F 是决赛。'},
+    {q:'"LL（Lucky Loser，幸运落败者）"是什么意思？',opts:['决赛输球的亚军','资格赛末轮输球、因正赛有人退赛而递补进入正赛的球员','输球却拿到外卡的球员','轮空晋级的种子'],a:1,exp:'幸运落败者指资格赛最后一轮出局、但因正赛有人赛前退赛而幸运递补进正赛的球员。'},
+    {q:'关于 ATP 世界排名，下列说法正确的是？',opts:['由大满贯冠军数量直接决定','按过去 52 周滚动积分累计，积分满一年扣除','每年年初清零重算','由教练投票产生'],a:1,exp:'世界排名基于过去 52 周积分滚动累计，旧积分满一年自动扣除，因此球员需要持续参赛"保分"。'}
+  ]
+},
+{
+  id:'s5', no:'05', title:'战术看懂比赛：读懂场上博弈', sub:'旋转 · 站位 · 攻防',
+  goal:'不教挥拍动作，只教"看懂"：认识击球种类与旋转、理解球员每一拍在追求什么、识别四种球员风格。学完后看比赛不再只是看球飞来飞去，而是能预判、能复盘。',
+  html:`
+  <div class="block">
+    <h3>一、认识击球"武器库"（看球时先叫得出名字）</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>击球</th><th>英文</th><th>出现时机 / 作用</th></tr></thead>
+      <tbody>
+        <tr><td class="term">正手</td><td class="en">Forehand</td><td>持拍手同侧击球，绝大多数球员最稳、最有杀伤力的武器</td></tr>
+        <tr><td class="term">反手</td><td class="en">Backhand</td><td>持拍手异侧，分单手反拍（潇洒、切削好）与双手反拍（稳定、易发力）</td></tr>
+        <tr><td class="term">接发</td><td class="en">Return</td><td>接对手发球的第一拍，接得好等于直接瓦解发球优势</td></tr>
+        <tr><td class="term">截击</td><td class="en">Volley</td><td>球落地前在网前凌空挡/击，短平快终结一分</td></tr>
+        <tr><td class="term">高压球</td><td class="en">Overhead / Smash</td><td>头顶高位扣杀，回应对手挑高球</td></tr>
+        <tr><td class="term">挑高球</td><td class="en">Lob</td><td>把球高高挑过上网对手，防守脱困或直接得分</td></tr>
+        <tr><td class="term">放小球</td><td class="en">Drop Shot</td><td>轻碰让球刚过网就下坠，骗底线深处的对手长途奔袭</td></tr>
+        <tr><td class="term">切削</td><td class="en">Slice</td><td>带下旋的低平球，改变节奏、过渡防守、上网铺垫</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <h3>二、旋转是网球的"战术语言"</h3>
+    <p>同样的落点，旋转不同，轨迹、弹跳、对手的处理难度完全不同。这是从"看热闹"到"看门道"最重要的一关：</p>
+    <ul>
+      <li><span class="term">上旋 Topspin</span>：球向前剧烈旋转，过网弧线高（<strong>更安全、不易出界</strong>），落地后<strong>向前向上窜</strong>，对手必须在更高、更后的位置击球。强上旋反复压制对手反拍，是纳达尔式的经典武器；</li>
+      <li><span class="term">下旋/切削 Slice/Backspin</span>：球反向旋转，轨迹低平，落地后<strong>低平前飘、弹跳很低</strong>，逼对手弯腰从低处起球。它速度不快，却能<strong>突然改变节奏</strong>，也常用于上网前的铺垫；</li>
+      <li><span class="term">平击 Flat</span>：旋转少、球速快、线路直，威力大但容错低，发球和致命一击常见；</li>
+      <li><span class="term">侧旋</span>：发球中常见，把对手拉出场外（外角侧旋）或顶住身体（内角/追身）。</li>
+    </ul>
+    <div class="callout">
+      <span class="ct">观赛练习：听旋转、看弹跳</span>
+      球落地后高高弹起甚至跳到对手肩膀高度 = 上旋；贴地低走、对手蹲下去够 = 切削。连续观察几局，你就能看出"谁在用旋转持续施压"。
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>三、一分球的战术逻辑：发球 → 建立优势 → 调动 → 终结</h3>
+    <ol>
+      <li><strong>发球建立主动</strong>：发外角把对手拉出场外，露出整片空当；发内角/追身限制其挥拍空间；</li>
+      <li><strong>第三拍主攻</strong>：发球后下一拍（第三拍）通常攻向对手弱侧（多为反拍），或打向发球的反方向空当；</li>
+      <li><strong>调动对手（最核心的战术思想）</strong>：让对手跑——大角度左右拉开、深浅结合、重复落点后突然变线。对手跑动中击球质量必然下降；</li>
+      <li><strong>选择终结方式</strong>：出现半场高球（短球）时上前打出制胜分，或放小球、上网截击结束一分。</li>
+    </ol>
+    <h4>三个观赛抓手：深度、角度、节奏</h4>
+    <ul>
+      <li><span class="term">深度 Depth</span>：球是否持续压到对方底线附近？球越深，对手越难发动进攻；</li>
+      <li><span class="term">角度 Angle</span>：是否把对手拉出场外、制造空当；</li>
+      <li><span class="term">节奏 Pacing / 时机 Time</span>：突然加速（抢上升点）或突然减速（切削、放短）打乱对手的击球时钟。</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3>四、进攻位与防守位：看懂"谁在压着谁打"</h3>
+    <p>看球员<strong>站在底线的前面还是后面</strong>，就知道这一分谁占主动：</p>
+    <ul>
+      <li><strong>进攻位</strong>：站到底线之内、抢球的上升期击球，压缩对手反应时间——说明他在施压；</li>
+      <li><strong>相持位</strong>：稳定站在底线附近，双方均势拉锯；</li>
+      <li><strong>防守位</strong>：被逼退到底线后 1–2 米，只能用高吊、切削争取时间回位——说明他在挨打；</li>
+      <li>防守大师能从极端防守位把球救回并磨到对手先失误，这叫<span class="term">防守反击 Counterpunch</span>，观看时极具爽感。</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3>五、四种球员风格（对号入座，看懂对决看点）</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>风格</th><th>特征</th><th>代表人物（便于搜录像）</th></tr></thead>
+      <tbody>
+        <tr><td class="term">进攻型底线</td><td>底线强力正手+平击/上旋，主动变线，追求制胜分</td><td>费德勒（偏全场进攻）、阿尔卡拉斯、小威廉姆斯</td></tr>
+        <tr><td class="term">防守反击型</td><td>覆盖全场、失误极少，磨到对手先崩，再抓住机会反打</td><td>德约科维奇、纳达尔（兼具强上旋进攻）</td></tr>
+        <tr><td class="term">发球大炮/上网型</td><td>发球直接建立巨大优势，顺势上网截击收尾</td><td>卡洛维奇、克耶高斯（发球）、早期桑普拉斯</td></tr>
+        <tr><td class="term">全场型 All-court</td><td>底线、网前、放短、切削样样精通，按对手切换打法</td><td>费德勒、德约、阿尔卡拉斯</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip">
+      <span class="ct">经典风格对撞 · 建议直接搜来看</span>
+      <strong>费德勒 vs 纳达尔</strong>：单手反拍切削+全场进攻，对上左手强上旋+防守韧性，"矛与盾"的极致；<strong>德约 vs 任意重炮</strong>：看世界最佳接发如何一点点拆掉发球优势。看懂风格相克，就看懂了教练口中的"战术布置"。
+    </div>
+    <h4>复盘视频怎么看（配合 B 站 UP 主）</h4>
+    <p>看复盘时带着三个问题：①每分结束前，赢方是怎么制造空当的？②输方是受迫还是自己失误？③关键分（破发点/赛点）上，双方的发球或站位有什么变化？坚持这样看 3 场比赛，你的观赛水平会超过绝大多数球迷。</p>
+  </div>
+  `,
+  homework:[
+    {t:'看一整场比赛，每一分结束后在心里归类：制胜分 / 受迫性失误 / 非受迫性失误，赛后对比技术统计验证你的判断。',h:'一开始会跟不上，可先只看每局的前两分练手。'},
+    {t:'统计两位球员的站位：谁更多站到底线内进攻、谁被逼退到底线后？这与最终比分是否一致？',h:'站位优势通常会转化为破发，观察这条因果链。'},
+    {t:'挑出比赛中 3 个放小球或挑高球，分析它为什么成功/失败（对手站位、自己是否处于主动）。',h:'成功的放短几乎都建立在对手被压在底线深处的前提上。'}
+  ],
+  quiz:[
+    {q:'球落地后高高向前窜、把对手顶到很后位置，最可能是什么旋转？',opts:['下旋切削','强上旋','没有旋转的平击','侧旋发球'],a:1,exp:'上旋球过网弧线高、落地后向前向上窜，会把击球点顶高顶后，是持续施压的武器。'},
+    {q:'网球战术中"调动对手"主要依靠什么？',opts:['始终把球打给对手正手','大角度拉开、深浅与节奏变化制造跑动和空当','每一拍都用最大力量','只打发球上网'],a:1,exp:'通过角度、深度、节奏变化让对手跑动，使其在移动中降低击球质量，再攻击暴露的空当。'},
+    {q:'一名球员被对手逼退到底线后两米、只能用高吊球争取时间回位，他处于什么位置？',opts:['进攻位','相持位','防守位','网前位'],a:2,exp:'退到底线之后、以切削或高吊争取回位时间属于防守位，说明该分正被对手压制。'},
+    {q:'"放小球（Drop Shot）"最容易成功的前提是？',opts:['对手站在网前','对手被深球压在底线深处、离网很远','对手发球之后','双方都在网前'],a:1,exp:'对手离网越远、重心越靠后，放短后越难赶到；对手已在网前时放短等于送分。'},
+    {q:'下列对"防守反击型"球员描述最准确的是？',opts:['每拍都追求一板制胜','覆盖能力强、失误少，磨到对手先失误再抓住机会反打','只靠发球得分','从不来到网前且不会放短'],a:1,exp:'防守反击型以跑动、稳定和低失误消耗对手，等待对手进攻失手或回球变浅时反打，德约是典型代表。'}
+  ]
+},
+{
+  id:'s6', no:'06', title:'进阶观赛手册', sub:'数据 · 鹰眼 · 礼仪 · 资源',
+  goal:'学会读技术统计、看懂鹰眼挑战与裁判体系、掌握现场观赛礼仪和球迷"黑话"，并拿到一份可直接照抄的 B 站/小红书学习资源清单与名场面导看单。',
+  html:`
+  <div class="block">
+    <h3>一、技术统计页：哪些数字真正决定胜负</h3>
+    <p>转播每隔几局会弹出双方数据对比，别被一堆数字淹没，抓住这几项核心：</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>数据</th><th>怎么读</th></tr></thead>
+      <tbody>
+        <tr><td class="term">一发成功率</td><td>一发进区比例，越高说明发球越稳；但"稳"和"凶"要平衡，过高可能意味着发球缺乏威胁</td></tr>
+        <tr><td class="term">一发/二发得分率</td><td><strong>全场最关键指标之一</strong>：发球后拿下该分的概率。一发得分率长期低于 70% 往往会被破发</td></tr>
+        <tr><td class="term">制胜分 / 非受迫失误</td><td>两者差值为"净制胜"：+ 越多越具统治力；UE 飙升常是崩盘前兆</td></tr>
+        <tr><td class="term">破发点兑现率</td><td>拿到的破发机会转化了多少。顶级球员机会不多但效率高，这是"冷血"的数据化体现</td></tr>
+        <tr><td class="term">挽救破发点率</td><td>被逼入险境时的保发能力，体现抗压"大心脏"</td></tr>
+        <tr><td class="term">网前得分率</td><td>上网战术是否奏效的直接证据</td></tr>
+        <tr><td class="term">总得分</td><td>整场比赛实际赢下的分数总和。网球可以"总得分更少却赢球"——因为关键分价值被放大，这正是它的魅力</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout">
+      <span class="ct">观赛洞察</span>
+      比赛走势转折时立刻看数据：是制胜分突然增多（进攻打开了），还是 UE 失控（心态崩了）？破发点兑现率的悬殊，往往比盘分更早揭示谁将获胜。
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>二、鹰眼挑战与裁判团队</h3>
+    <ul>
+      <li><span class="term">鹰眼 Hawk-Eye</span>：多机位追踪球的轨迹，三维重建落点。球员不认同司线/主裁的出界判罚时可申请<strong>挑战（Challenge）</strong>，大屏幕回放轨迹定生死；</li>
+      <li>挑战次数：传统规则为<strong>每盘 3 次</strong>，进入抢七再加 1 次；挑战成功（改判）不扣次数，失败扣 1 次，次数用尽不能再挑战；</li>
+      <li>近年职业赛事加速用<strong>电子司线（鹰眼直播）</strong>取代人工司线，出界即时播报，不再有挑战环节——这是正在发生的变革；</li>
+      <li>场上人员：<strong>主裁</strong>（坐高椅，最终权威）、<strong>司线</strong>（看线判出界/脚误）、<strong>球童</strong>（供球、递球、捡球）。</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3>三、现场与弹幕观赛礼仪</h3>
+    <ol>
+      <li><strong>一分进行中保持安静</strong>：球员抛球发球到该分结束前不交谈、不呐喊、不闪闪光灯；</li>
+      <li><strong>只在换边时走动入座</strong>（奇数局后），一分进行中服务员都会拦住观众；</li>
+      <li>球员失误后可以叹息，<strong>别在对手发球瞬间制造噪音</strong>（等于帮倒忙、也不尊重比赛）；</li>
+      <li>球员打飞上来的球，<strong>不要自己打回场内</strong>，等球童处理，避免干扰比赛；</li>
+      <li>线上观赛同理：少在关键分刷屏带节奏，享受比赛本身。</li>
+    </ol>
+  </div>
+
+  <div class="block">
+    <h3>四、球迷黑话词典（听懂解说与弹幕）</h3>
+    <div class="glossary">
+      <div class="gloss-item"><b>Love Game</b><span>一局中让对手一分未得，强势保发</span></div>
+      <div class="gloss-item"><b>送蛋 / Bagel</b><span>打出 6-0 的盘分，零封对手一盘</span></div>
+      <div class="gloss-item"><b>油条 / Breadstick</b><span>打出 6-1 的盘分</span></div>
+      <div class="gloss-item"><b>双蛋 Double Bagel</b><span>两盘都是 6-0，碾压式胜利</span></div>
+      <div class="gloss-item"><b>黄金一盘 Golden Set</b><span>一盘中每一局、每一分全部赢下，史上极罕见</span></div>
+      <div class="gloss-item"><b>吞蛋 / 被破发魔咒</b><span>自己被打 6-0，或发球局连续失守</span></div>
+      <div class="gloss-item"><b>抢十 / 长盘</b><span>决胜盘 6-6 后的 10 分决胜 / 旧制净胜两局无限打</span></div>
+      <div class="gloss-item"><b>大心脏 / 鸡血</b><span>关键分抗压能力强 / 超水平发挥一段时期</span></div>
+      <div class="gloss-item"><b>费纳决 / 德约</b><span>费德勒vs纳达尔的经典对决 / 德约科维奇昵称</span></div>
+      <div class="gloss-item"><b>扫水 / 散步</b><span>轻松碾压 / 节省体能式赢球（球迷戏称）</span></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>五、名场面导看清单（按这个顺序补课）</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>比赛</th><th>看点</th></tr></thead>
+      <tbody>
+        <tr><td>2008 温网男单决赛 纳达尔 vs 费德勒</td><td>公认史上最伟大比赛之一：雨战中断、两次雨延期、决胜盘 9-7、打到近黄昏，草地进攻与韧性的极致对撞</td></tr>
+        <tr><td>2010 温网首轮 伊斯内尔 vs 马胡</td><td>史上最长比赛：决胜盘 70-68，历时 11 小时 5 分钟、跨三天，理解旧长盘规则的极端案例</td></tr>
+        <tr><td>2012 澳网男单决赛 德约 vs 纳达尔</td><td>5 小时 53 分钟，当时最长大满贯决赛，硬地防守反击与上旋进攻的体能极限</td></tr>
+        <tr><td>2022 温网男单决赛 德约 vs 克耶高斯</td><td>看"稳"如何拆解"不讲理的发球与节奏"，风格相克教科书</td></tr>
+        <tr><td>任意一场纳达尔法网夺冠战</td><td>红土上旋、滑步、多拍相持的标准教学片</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <h3>六、学习资源清单（B 站系统学，小红书查漏）</h3>
+    <div class="res-grid">
+      <div class="res"><span class="plat">B 站</span><h4>RacketBrothers 球拍兄弟</h4><p>重点看"言之有理"系列：大量比赛复盘、战术解读、大满贯科普，拆解球员场上思路，教你看懂比赛而非挥拍。</p><span class="watch">适合：观赛入门建立战术框架</span></div>
+      <div class="res"><span class="plat">B 站</span><h4>周柏言</h4><p>比赛剪辑+战术解析，讲保发、破发、抢七、不同场地战术差异，语言通俗。</p><span class="watch">适合：小白建立观赛逻辑</span></div>
+      <div class="res"><span class="plat">B 站</span><h4>十八般网球</h4><p>赛事科普、网坛历史、大满贯故事、积分体系，长视频系统讲 ATP/WTA、排名与巡回赛层级。</p><span class="watch">适合：配合本课堂第四阶段</span></div>
+      <div class="res"><span class="plat">B 站</span><h4>Shirley 网球</h4><p>规则科普专精：love、15-30-40、deuce、AD、抢七、盘局分，短视频快速搞清计分。</p><span class="watch">适合：配合本课堂第一阶段</span></div>
+      <div class="res xhs"><span class="plat">小红书</span><h4>网球橙</h4><p>图文笔记：1 分钟看懂规则、术语词典（保发/破发/双误/ACE/制胜分），赛前速翻。</p><span class="watch">适合：碎片时间记术语</span></div>
+      <div class="res xhs"><span class="plat">小红书</span><h4>奥拉网球 Hola Tenis</h4><p>四大满贯科普、场地差异、历史冷知识，红土/草地/硬地打法区别讲得直白。</p><span class="watch">适合：配合第三阶段</span></div>
+      <div class="res xhs"><span class="plat">小红书</span><h4>Sara 爱热汗</h4><p>观赛向内容：网坛常识、赛事日历、名场面拆解，风格轻松。</p><span class="watch">适合：轻松入坑</span></div>
+      <div class="res xhs"><span class="plat">小红书</span><h4>网球小灰</h4><p>大满贯系列笔记、四大满贯对比、规则更新整理（如长盘改抢十）。</p><span class="watch">适合：跟进规则变化</span></div>
+    </div>
+    <div class="callout tip" style="margin-top:16px">
+      <span class="ct">直接搜这些标题</span>
+      《三分钟网球基本规则普及》《四大满贯完整对比科普》《网球计分规则详解》《ATP/WTA 巡回赛体系讲解》。比赛日还可以在 B 站搜"<strong>网球二路解说</strong>"，边听讲解边看直播，术语熟悉得最快。
+    </div>
+  </div>
+  `,
+  homework:[
+    {t:'找一场完整比赛，只看技术统计页做预测：不看过程，仅凭每盘后的数据分析谁会赢，并在终场后验证。',h:'重点看一发得分率、净制胜分、破发兑现率三项。'},
+    {t:'从名场面清单中选一场完整看完，写 5 句"战术笔记"：胜者靠什么赢、转折点在哪几分。',h:'推荐先看 2008 温网决赛，配合球拍兄弟的复盘视频效果最佳。'},
+    {t:'在小红书/ B 站各关注 2 个清单中的创作者，把本课堂没覆盖的术语补充进你自己的备忘录。',h:'建立你自己的"观赛词典"，持续更新。'}
+  ],
+  quiz:[
+    {q:'判断发球局是否稳固，最该优先看哪项技术统计？',opts:['一发/二发得分率','比赛用时','换边次数','观众人数'],a:0,exp:'一发、二发得分率直接衡量发球局的统治力，长期偏低意味着发球局随时可能被破。'},
+    {q:'传统鹰眼挑战规则下，球员每盘有几次挑战机会？',opts:['1 次','2 次','3 次（抢七再加 1 次）','无限次'],a:2,exp:'传统规则每盘 3 次挑战，抢七再加 1 次；挑战成功不扣、失败扣 1 次。电子司线赛事则无挑战环节。'},
+    {q:'现场观赛，什么时间适合走动、入座？',opts:['任何时候都行','球员发球时','单数局后的换边时间','每分之间的几秒'],a:2,exp:'一分进行中必须保持安静、不随意走动；只在奇数局结束后的换边休息时间入座或离开。'},
+    {q:'比分 6-0 在球迷语言中被称作什么？',opts:['送蛋 Bagel','油条','黄金一盘','Love Game'],a:0,exp:'6-0 叫"送蛋/ Bagel"；6-1 叫"油条/Breadstick"；一局不让对手得分才叫 Love Game。'},
+    {q:'一场比赛总得分更少的球员有没有可能赢球？',opts:['不可能，得分少必输','可能，因为破发点/关键分的价值被放大','只在红土可能','只在女子比赛可能'],a:1,exp:'网球按局/盘计胜，赢下少数关键分（破发点、抢七）即可赢球，因此总得分少也可能获胜，这是其独特魅力。'}
+  ]
+}
+];
+
+/* ================================================================
+   结业考试题库（20 题，综合六阶段）
+================================================================ */
+var FINAL_EXAM=[
+  {q:'网球一局内的标准计分序列是？',opts:['1、2、3、4','15、30、40、Game','20、40、60','10、20、30'],a:1,exp:'一局内为 0(Love)、15、30、40，再赢一球拿局（40 平后需净胜 2 分）。'},
+  {q:'Deuce（平分）之后，需要怎样才能赢下这一局？',opts:['再赢 1 球即可','连赢 2 球（净胜 2 分）','再赢 3 球','直接进入抢七'],a:1,exp:'平分后先占先，占先方再赢才拿局；占先后丢球则重回平分，必须净胜 2 分。'},
+  {q:'标准抢七打到 6-6 之后如何结束？',opts:['下一球定胜负','继续打直到净胜 2 分','直接判平局','重新开始抢七'],a:1,exp:'抢七先到 7 且净胜 2，6-6 后继续直到拉开 2 分，如 9-7、12-10。'},
+  {q:'比分 6-7(5) 说明？',opts:['该盘抢七 7-5 落败','赢了 5 盘','比赛打了 5 小时','第五盘比分'],a:0,exp:'括号为抢七小分：6-7(5) 表示抢七 5-7 输掉，盘分 6-7 告负。'},
+  {q:'二发也失误，术语与后果是？',opts:['Let 重发','双误，直接丢这一分','脚误，再发一次','交换发球'],a:1,exp:'一发失误还有二发；二发再失误即双误（Double Fault），直接丢掉该分。'},
+  {q:'接发方赢下发球方的发球局叫做？',opts:['保发','破发','抢七','占先'],a:1,exp:'破发（Break）是接发方拿下发球局，是建立盘分优势的关键。'},
+  {q:'"赛点 Match Point"的含义是？',opts:['再赢一分就赢下当前盘','再赢一分就赢得整场比赛','再赢一局拿盘','比分打平'],a:1,exp:'赛点=再拿一分即赢得整场比赛；盘点只关系到当前一盘。'},
+  {q:'四大满贯中在红土进行、以慢速多拍著称的是？',opts:['澳网','美网','法网','温网'],a:2,exp:'法网（罗兰·加洛斯）是唯一红土大满贯，球慢、弹跳高、回合长。'},
+  {q:'温网最具代表性的传统是？',opts:['蓝色场地与夜场','球员几乎全白着装、草地作战','红土滑步','可闭合顶棚+高温'],a:1,exp:'温网是最古老大满贯、唯一草地赛事，以近乎全白的着装要求和浓厚传统著称。'},
+  {q:'四大满贯按每年举办时间先后排列正确的是？',opts:['美网-温网-法网-澳网','澳网-法网-温网-美网','法网-澳网-温网-美网','澳网-温网-法网-美网'],a:1,exp:'1 月澳网、5-6 月法网、6-7 月温网、8-9 月美网。'},
+  {q:'ATP1000 大师赛的冠军积分是？',opts:['250','500','1000','2000'],a:2,exp:'大师赛冠军 1000 分；大满贯冠军 2000，500/250 赛分别为 500、250。'},
+  {q:'签表中的"外卡 WC"指的是？',opts:['世界第一直接晋级','组委会破格给予的正赛参赛名额','资格赛球员','幸运落败者'],a:1,exp:'外卡（Wildcard）由组委会颁发，常给本土新星、伤愈名将等未凭排名直接入围者。'},
+  {q:'大满贯单打正赛 128 人，夺冠需要连赢几场？',opts:['5 场','6 场','7 场','8 场'],a:2,exp:'128→64→32→16→8→4→2→1，共 7 轮：R128、R64、R32、R16、QF、SF、F。'},
+  {q:'强上旋球落地后的典型表现是？',opts:['低平前飘','向前向上窜、弹跳更高','直接停下','侧向拐弯后不再弹起'],a:1,exp:'上旋使球过网弧线高、落地后前窜上跳，把击球点顶高顶后。'},
+  {q:'下列哪项属于"调动对手"的具体手段？',opts:['每拍都打同一落点','大角度拉开并深浅、节奏结合','始终发力平击','只打对手最舒服的位置'],a:1,exp:'角度、深度与节奏变化迫使对手跑动，在移动中降低回球质量并暴露空当。'},
+  {q:'以低失误、强覆盖磨垮对手并伺机反打的风格是？',opts:['发球大炮','防守反击型','纯发球上网型','单手反拍型'],a:1,exp:'防守反击（Counterpuncher）靠跑动与稳定消耗对手，抓机会反打，德约为典型。'},
+  {q:'技术统计中"非受迫性失误 UE"是指？',opts:['被对手制胜分打穿','未受压迫情况下自己失误送分','发球 ACE','挑战鹰眼失败'],a:1,exp:'UE 指没有受到对手有效压迫时的主动失误，UE 飙升往往是状态失控信号。'},
+  {q:'2023 年起四大满贯统一的决胜盘新规是？',opts:['无限长盘','6-6 后打先到 10 分、净胜 2 的抢十','6-6 后直接猜硬币','决胜盘只打一局'],a:1,exp:'四大满贯自 2023 年统一：任何一盘 6-6 后打抢十（先到 10 分、净胜 2 分）。'},
+  {q:'WTA 是哪个群体的职业巡回赛组织？',opts:['男子职业球员','女子职业球员','青少年球员','退役球员'],a:1,exp:'WTA（女子网球协会）运营女子职业巡回赛与排名，1973 年由比利·简·金等人推动创立。'},
+  {q:'想看懂战术复盘，下列观看方式最有效的是？',opts:['只看集锦里的制胜分','关注每分如何制造空当、关键分的发球与站位变化','只数 ACE 数量','只看最终比分'],a:1,exp:'带着"如何制造优势、失误是受迫还是主动、关键分有何变化"的问题看球，复盘能力提升最快。'}
+];
+/* ================ 侧栏导航与全局进度 ================ */
+function passedCount(){return STAGES.filter(function(s){return STATE.quiz[s.id]&&STATE.quiz[s.id].passed;}).length;}
+function refreshGlobal(){
+  var done=passedCount()+(STATE.finalPassed?1:0);
+  var pct=Math.round(done/7*100);
+  var bar=$('#globalBar'),txt=$('#globalText');
+  if(bar)bar.style.width=pct+'%';
+  if(txt)txt.textContent='学习进度 '+pct+'%（'+done+'/7）';
+}
+function renderNav(active){
+  var html='';
+  NAV.forEach(function(n){
+    var cls=n.id===active?'active':'';
+    if(n.id!=='home'){
+      var idx=STAGES.indexOf(STAGES.filter(function(s){return s.id===n.id;})[0])+1;
+      if(STATE.quiz[n.id]&&STATE.quiz[n.id].passed)cls+=' done';
+      else if(idx>STATE.unlocked)cls+=' locked';
+    }
+    html+='<a class="'+cls+'" data-href="#/'+n.id+'"><span class="n">'+n.no+'</span><span>'+n.name+'<span class="nav-sub">'+n.sub+'</span></span></a>';
+  });
+  html+='<div class="nav-final"><a class="'+(active==='final'?'active':'')+'" data-href="#/final"><span class="n">终</span><span>结业大考<span class="nav-sub">20 题综合测验</span></span></a></div>';
+  $('#nav').innerHTML=html;
+  $all('#nav a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(a.classList.contains('locked')){e.preventDefault();return;}
+      location.hash=a.getAttribute('data-href');closeSidebar();
+    });
+  });
+  refreshGlobal();
+}
+
+/* ================ 首页 ================ */
+function renderHome(){
+  var pc=passedCount(),nextIdx=1;
+  for(var i=0;i<STAGES.length;i++){
+    if(!(STATE.quiz[STAGES[i].id]&&STATE.quiz[STAGES[i].id].passed)){nextIdx=i+1;break;}
+    if(i===STAGES.length-1)nextIdx=7;
+  }
+  var cards=STAGES.map(function(s){
+    var i=STAGES.indexOf(s)+1;
+    var locked=i>STATE.unlocked;
+    var passed=STATE.quiz[s.id]&&STATE.quiz[s.id].passed;
+    return '<div class="path-card '+(locked?'locked':'')+'" data-href="#/s'+i+'">'
+      +'<div class="pn">'+s.no+'</div><div><h3>'+s.title.split('：')[0]+'</h3>'
+      +'<p>'+s.sub+' · '+s.goal.slice(0,32)+'……</p>'
+      +'<span class="tag">'+s.quiz.length+' 题测验 · '+s.homework.length+' 项作业</span></div>'
+      +'<span class="state '+(passed?'done':'')+'">'+(passed?'已通过':(locked?'未解锁':'可学习'))+'</span></div>';
+  }).join('');
+  $('#app').innerHTML=
+    '<div class="hero"><div class="kicker">从零开始 · 六步看懂网球</div>'
+    +'<h2>不教挥拍，教你看懂整场比赛</h2>'
+    +'<p>计分规则 → 发球对局 → 场地满贯 → 赛事体系 → 场上战术 → 进阶观赛。每阶段含讲解、观赛作业与自动判分测验，最后有 20 题结业大考，进度自动保存在本机浏览器。</p>'
+    +'<div class="hero-actions"><a class="btn btn-primary" href="#/s'+Math.min(nextIdx,6)+'">'
+    +(pc===0?'开始第 01 阶段':(nextIdx===7?'复习任意阶段':'继续：第 0'+nextIdx+' 阶段'))+'</a>'
+    +'<a class="btn btn-ghost" href="#/final">直接挑战结业考</a></div></div>'
+    +'<div class="sec-title">六阶段学习路径</div>'
+    +'<div class="sec-lead">建议按顺序学习；阶段测验正确率 ≥ 80% 自动解锁下一阶段。</div>'
+    +'<div class="path-grid">'+cards+'</div>'
+    +'<div class="how">'
+    +'<div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg><h4>① 读讲解、玩模拟器</h4><p>结构化讲解配合计分、抢七两个可点击模拟器，亲手点出 deuce 与抢十。</p></div>'
+    +'<div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><h4>② 完成观赛作业</h4><p>作业全部指向真实比赛：读记分牌、数破发点、看站位、读统计，勾选即记录。</p></div>'
+    +'<div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><h4>③ 测验过关再前进</h4><p>每阶段 5 题即时判分附解析，80% 过关；结业考通过颁发结业证书。</p></div></div>'
+    +'<div style="margin-top:40px" class="sec-title">推荐学习节奏</div>'
+    +'<div class="sec-lead">B 站长视频建立框架，小红书碎片记术语，两三个比赛周即可独立观赛。</div>'
+    +'<div class="tbl-wrap"><table><thead><tr><th>顺序</th><th>攻克目标</th><th>验收标准</th></tr></thead><tbody>'
+    +'<tr><td>第 1 步</td><td>计分：love/15/30/40、deuce、AD、抢七、赛制</td><td>看得懂任何记分牌</td></tr>'
+    +'<tr><td>第 2 步</td><td>一发二发、双误、保发破发、各种"点"</td><td>听懂破发点危机</td></tr>'
+    +'<tr><td>第 3 步</td><td>三大场地与四大满贯</td><td>看画面知场地、知赛事</td></tr>'
+    +'<tr><td>第 4 步</td><td>赛事层级、积分、排名、签表</td><td>知道比赛分量</td></tr>'
+    +'<tr><td>第 5 步</td><td>旋转、站位、攻防与球员风格</td><td>看懂战术博弈</td></tr>'
+    +'<tr><td>第 6 步</td><td>技术统计、鹰眼、礼仪与球迷黑话</td><td>像老球迷一样聊球</td></tr>'
+    +'</tbody></table></div>'
+    +'<div class="progress-io"><span>进度会自动保存在本浏览器；换手机、换浏览器或清理缓存前，可导出“进度码”备份，之后导入即可无缝续学。</span>'
+    +'<div class="pio-row"><button type="button" class="pio-btn" id="expProg">导出进度码</button>'
+    +'<button type="button" class="pio-btn" id="impProg">导入恢复进度</button></div></div>'
+    +'<footer class="foot">网球观赛课堂 · 面向观赛入门，规则口径以 ITF/ATP/WTA 官方最新规则为准 · 学习进度保存在本浏览器（主备双份，可导出迁移）</footer>';
+  $all('.path-card').forEach(function(c){c.addEventListener('click',function(){location.hash=c.getAttribute('data-href');});});
+  var exp=$('#expProg');
+  if(exp)exp.addEventListener('click',function(){
+    var code=AppCore.exportProgress(STATE);
+    if(typeof window.prompt==='function'){window.prompt('复制下面的进度码并妥善保存，换设备后点“导入恢复进度”：',code);}
+    else{alert(code);}
+  });
+  var imp=$('#impProg');
+  if(imp)imp.addEventListener('click',function(){
+    if(typeof window.prompt!=='function'){alert('当前环境不支持粘贴导入，请在系统浏览器中操作');return;}
+    var c=window.prompt('粘贴此前导出的进度码：');
+    if(!c)return;
+    var r=AppCore.importProgress(c.trim(),STATE);
+    alert(r.ok?'进度已恢复，继续学习吧':'进度码无效，请检查是否复制完整');
+    if(r.ok){renderNav('home');renderHome();refreshGlobal();}
+  });
+}
+
+/* ================ 阶段页 ================ */
+function renderStage(idx){
+  var s=STAGES[idx-1];
+  if(!s){location.hash='#/home';return;}
+  $('#app').innerHTML=
+    '<div class="stage-head"><div class="no">STAGE '+s.no+'</div><h2>'+s.title+'</h2>'
+    +'<div class="goal"><b>本阶段目标：</b>'+s.goal+'</div></div>'+s.html
+    +'<div id="hwMount"></div><div id="quizMount"></div>'+stageNav(idx);
+  mountSimGame();mountSimTie();renderHW(s);renderQuiz(s);
+  window.scrollTo(0,0);
+}
+function stageNav(idx){
+  var prev=idx>1?'<a href="#/s'+(idx-1)+'">← 上一阶段</a>':'<span></span>';
+  var next=idx<6?'<a class="next" href="#/s'+(idx+1)+'">下一阶段 →</a>':'<a class="next" href="#/final">前往结业大考 →</a>';
+  return '<div class="stage-nav">'+prev+'<a href="#/home" style="border-color:var(--line)">返回学习地图</a>'+next+'</div>';
+}
+
+/* ================ 模拟器：一局 ================ */
+var SIM_G=null,GNAME=['0','15','30','40'];
+function gameDisp(p,i){
+  var a=p[0],b=p[1];
+  if(a>=3&&b>=3){var d=a-b;if(i===0)return d>0?'AD':'40';return d<0?'AD':'40';}
+  return GNAME[Math.min(p[i],3)];
+}
+function mountSimGame(){
+  var el=$('#simGame');if(!el)return;
+  SIM_G={p:[0,0],over:false};drawSimGame();
+}
+function drawSimGame(){
+  var el=$('#simGame');if(!el)return;
+  var s=SIM_G,a=s.p[0],b=s.p[1],status='';
+  if(s.over)status=(s.winner===0?'球员 A':'球员 B')+' 赢下本局，可点击"重置"再来';
+  else if(a>=3&&b>=3&&a===b)status='平分 Deuce —— 必须有一方连赢 2 分';
+  else if(a>=3&&b>=3&&a-b===1)status='A 占先 —— 再赢一球拿下，输则回到平分';
+  else if(a>=3&&b>=3&&b-a===1)status='B 占先 —— 再赢一球拿下，输则回到平分';
+  else status='当前 '+((a+b)%2===0?'右区(deuce 区)':'左区(ad 区)')+' · A 为发球方';
+  el.innerHTML=
+    '<div class="sim-title">模拟器 1 · 一局计分（Love → 15 → 30 → 40 → Deuce/AD）</div>'
+    +'<div class="sim-desc">点击按钮让 A 或 B 得分，重点观察 40 平后的平分与占先循环</div>'
+    +'<div class="scoreboard"><div class="sb-row"><div></div><div>第 1 盘</div><div>第 2 盘</div><div>当前局</div><div>内点</div></div>'
+    +'<div class="sb-row pl serving"><div class="nm"><span class="serve-dot"></span>球员 A（发球）</div><div class="cell">–</div><div class="cell">–</div><div class="cell cur">'+gameDisp(s.p,0)+'</div><div class="cell">'+a+'</div></div>'
+    +'<div class="sb-row pl"><div class="nm"><span class="serve-dot"></span>球员 B</div><div class="cell">–</div><div class="cell">–</div><div class="cell cur">'+gameDisp(s.p,1)+'</div><div class="cell">'+b+'</div></div></div>'
+    +'<div class="sb-status">'+status+'</div><div class="sim-btns">'
+    +'<button class="wa" '+(s.over?'disabled':'')+' onclick="simGamePoint(0)">A 赢下这一分</button>'
+    +'<button class="wb" '+(s.over?'disabled':'')+' onclick="simGamePoint(1)">B 赢下这一分</button>'
+    +'<button class="reset" onclick="mountSimGame()">重置本局</button></div>';
+}
+function simGamePoint(who){
+  var s=SIM_G;if(!s||s.over)return;
+  s.p[who]++;var a=s.p[0],b=s.p[1];
+  if((a>=4||b>=4)&&Math.abs(a-b)>=2){s.over=true;s.winner=who;}
+  drawSimGame();
+}
+
+/* ================ 模拟器：抢七 ================ */
+var SIM_T=null;
+function mountSimTie(){
+  var el=$('#simTie');if(!el)return;
+  SIM_T={p:[0,0],over:false};drawSimTie();
+}
+function drawSimTie(){
+  var el=$('#simTie');if(!el)return;
+  var s=SIM_T,a=s.p[0],b=s.p[1],t=a+b,status='';
+  if(s.over){var w=s.winner===0?'A':'B';status='抢七结束：'+w+' 以 '+Math.max(a,b)+'-'+Math.min(a,b)+' 获胜，并以 7-6 赢下这一盘';}
+  else{
+    var server=t===0?'A':(Math.floor((t-1)/2)%2===0?'B':'A');
+    status='当前 '+server+' 发球（第 1 分后每两分轮换）';
+    if(t===6||t===12||t===18)status+=' · 总分到 '+t+'，交换场地';
+    if(a>=6&&b>=6)status+=' · 6-6 之后必须净胜 2 分';
+  }
+  el.innerHTML=
+    '<div class="sim-title">模拟器 2 · 抢七 Tiebreak（先到 7 分、净胜 2 分）</div>'
+    +'<div class="sim-desc">抢七直接数 1、2、3，注意发球轮换与换边；决胜盘"抢十"规则相同、目标改为 10 分</div>'
+    +'<div class="scoreboard"><div class="sb-row"><div></div><div>盘分</div><div>抢七小分</div><div>合计</div><div>结果</div></div>'
+    +'<div class="sb-row"><div class="nm">球员 A</div><div class="cell">6</div><div class="cell cur">'+a+'</div><div class="cell">'+t+'</div><div class="cell">'+(s.over&&s.winner===0?'获胜':'')+'</div></div>'
+    +'<div class="sb-row"><div class="nm">球员 B</div><div class="cell">6</div><div class="cell cur">'+b+'</div><div class="cell">'+t+'</div><div class="cell">'+(s.over&&s.winner===1?'获胜':'')+'</div></div></div>'
+    +'<div class="sb-status">'+status+'</div><div class="sim-btns">'
+    +'<button class="wa" '+(s.over?'disabled':'')+' onclick="simTiePoint(0)">A 得分</button>'
+    +'<button class="wb" '+(s.over?'disabled':'')+' onclick="simTiePoint(1)">B 得分</button>'
+    +'<button class="reset" onclick="mountSimTie()">重置抢七</button></div>';
+}
+function simTiePoint(who){
+  var s=SIM_T;if(!s||s.over)return;
+  s.p[who]++;var a=s.p[0],b=s.p[1];
+  if((a>=7||b>=7)&&Math.abs(a-b)>=2){s.over=true;s.winner=who;}
+  drawSimTie();
+}
+/* ================ 课后作业 ================ */
+function renderHW(s){
+  var mount=$('#hwMount');if(!mount)return;
+  var saved=STATE.hw[s.id]||[];
+  function paint(){
+    var doneN=s.homework.filter(function(_,i){return saved[i];}).length;
+    var items=s.homework.map(function(item,i){
+      return '<label class="hw-item '+(saved[i]?'done':'')+'"><input type="checkbox" '+(saved[i]?'checked':'')+' data-i="'+i+'">'
+        +'<span><span class="ht">'+item.t+'</span><span class="hh">'+item.h+'</span></span></label>';
+    }).join('');
+    mount.innerHTML='<div class="hw"><h3>课后作业 · 去真实比赛里验证</h3>'
+      +'<div class="hw-lead">作业不判对错，完成后勾选，进度自动保存（'+doneN+'/'+s.homework.length+'）</div>'
+      +items+'<div class="hw-progress">已完成 '+doneN+' / '+s.homework.length+(doneN===s.homework.length?' · 本阶段作业全部完成，去做测验吧':'')+'</div></div>';
+    $all('.hw-item input',mount).forEach(function(cb){
+      cb.addEventListener('change',function(){
+        saved[+cb.getAttribute('data-i')]=cb.checked;
+        STATE.hw[s.id]=saved;saveState();paint();
+      });
+    });
+  }
+  paint();
+}
+
+/* ================ 阶段测验 ================ */
+function renderQuiz(s){
+  var mount=$('#quizMount');if(!mount)return;
+  var sel={},submitted=false;
+  var prior=STATE.quiz[s.id];
+  if(prior){sel=Object.assign({},prior.sel);submitted=true;}
+  function letter(i){return ['A','B','C','D'][i];}
+  function paint(){
+    var correct=0;
+    var qs=s.quiz.map(function(q,qi){
+      var opts=q.opts.map(function(op,oi){
+        var cls='q-opt';
+        if(submitted){
+          cls+=' locked';
+          if(oi===q.a)cls+=' right';
+          else if(oi===sel[qi])cls+=' wrong';
+        }else if(sel[qi]===oi)cls+=' sel';
+        return '<div class="'+cls+'" data-q="'+qi+'" data-o="'+oi+'"><span class="key">'+letter(oi)+'</span><span>'+op+'</span></div>';
+      }).join('');
+      if(submitted&&sel[qi]===q.a)correct++;
+      return '<div class="q-item"><div class="q-stem"><span class="qn">Q'+(qi+1)+'</span>'+q.q+'</div>'
+        +opts+(submitted?'<div class="q-exp show"><b>解析：</b>'+q.exp+'（正确答案 '+letter(q.a)+'）</div>':'')+'</div>';
+    }).join('');
+    var actions='';
+    if(submitted){
+      var score=Math.round(correct/s.quiz.length*100);
+      var pass=score>=80;
+      actions='<div class="quiz-score '+(pass?'pass':'fail')+'">本次成绩 '+correct+'/'+s.quiz.length+' · '+score+' 分 · '
+        +(pass?'已达到 80 分过关线':'未达 80 分，建议回看讲解后重做')+'</div>'
+        +'<button class="btn btn-line" id="quizRetry">重新测验</button>'
+        +(pass?'':'');
+    }else{
+      actions='<button class="btn btn-dark" id="quizSubmit">提交答卷</button><span style="font-size:13px;color:var(--ink-3)">过关线：答对 4/5 题（80%）</span>';
+    }
+    mount.innerHTML='<div class="quiz"><h3>阶段测验 · '+s.title.split('：')[0]+'</h3>'
+      +'<div class="q-lead">'+(submitted?'测验已完成，可查看解析或重做':'选择每题答案后统一提交，提交后显示判分与解析')+'</div>'
+      +qs+'<div class="quiz-actions">'+actions+'</div></div>';
+    $all('.q-opt',mount).forEach(function(o){
+      o.addEventListener('click',function(){
+        if(submitted)return;
+        sel[+o.getAttribute('data-q')]=+o.getAttribute('data-o');paint();
+      });
+    });
+    var sb=$('#quizSubmit',mount);
+    if(sb)sb.addEventListener('click',function(){
+      for(var i=0;i<s.quiz.length;i++)if(sel[i]===undefined){alert('第 '+(i+1)+' 题还没有作答');return;}
+      submitted=true;
+      var c=s.quiz.filter(function(q,qi){return sel[qi]===q.a;}).length;
+      var idx=STAGES.indexOf(s)+1;
+      var qr=AppCore.recordStageQuiz(STATE,s.id,idx,c,s.quiz.length,sel);
+      var score=qr.score,pass=qr.passed;
+      saveState();paint();renderNav(location.hash.replace('#/',''));refreshGlobal();
+      if(pass)window.scrollTo({top:mount.offsetTop-40,behavior:'smooth'});
+    });
+    var rt=$('#quizRetry',mount);
+    if(rt)rt.addEventListener('click',function(){sel={};submitted=false;paint();});
+  }
+  paint();
+}
+
+/* ================ 结业大考 ================ */
+var EXAM={sel:{},submitted:false};
+function renderFinal(){
+  function intro(){
+    var best=STATE.finalBest;
+    $('#app').innerHTML=
+      '<div class="final-hero"><h2>结业大考 · 六阶段综合测验</h2>'
+      +'<p>20 道单选题覆盖全部六个阶段，每题 5 分，70 分（14 题）及格通过。通过后将生成你的结业证书；答题记录与最佳成绩保存在本机。</p>'
+      +'<div class="final-meta"><div><b>20</b>题目数量</div><div><b>70</b>及格分数</div><div><b>'+(best!==null?best+' 分':'暂无')+'</b>历史最佳</div></div>'
+      +'<button class="btn btn-primary" id="startExam">'+(best!==null?'再次挑战':'开始结业大考')+'</button> '
+      +'<a class="btn btn-ghost" href="#/home">回学习地图复习</a></div>'
+      +'<div class="sec-title">考前自查清单</div>'
+      +'<div class="tbl-wrap"><table><thead><tr><th>模块</th><th>你应该能做到</th></tr></thead><tbody>'
+      +'<tr><td>计分系统</td><td>复述 15/30/40、deuce/AD、抢七与抢十、五盘三胜</td></tr>'
+      +'<tr><td>发球对局</td><td>分清一发二发、双误、ACE、保发破发与三类"点"</td></tr>'
+      +'<tr><td>场地满贯</td><td>说出三种场地特征与四大满贯时间/地点/场地</td></tr>'
+      +'<tr><td>赛事体系</td><td>排出赛事层级、解释排名与签表术语</td></tr>'
+      +'<tr><td>战术理解</td><td>识别旋转、站位攻防与球员风格</td></tr>'
+      +'<tr><td>进阶观赛</td><td>读懂技术统计、鹰眼规则与观赛礼仪</td></tr>'
+      +'</tbody></table></div>';
+    $('#startExam').addEventListener('click',function(){EXAM.sel={};EXAM.submitted=false;exam();});
+  }
+  function exam(){
+    var answered=Object.keys(EXAM.sel).length;
+    var qs=FINAL_EXAM.map(function(q,qi){
+      var opts=q.opts.map(function(op,oi){
+        var cls='q-opt'+(EXAM.sel[qi]===oi?' sel':'');
+        return '<div class="'+cls+'" data-q="'+qi+'" data-o="'+oi+'"><span class="key">'+['A','B','C','D'][oi]+'</span><span>'+op+'</span></div>';
+      }).join('');
+      return '<div class="q-item"><div class="q-stem"><span class="qn">'+(qi+1)+'.</span>'+q.q+'</div>'+opts+'</div>';
+    }).join('');
+    $('#app').innerHTML=
+      '<div class="exam-bar"><span>已作答 '+answered+' / 20</span><button class="btn btn-dark" id="handIn" style="padding:8px 20px">交卷</button></div>'
+      +'<div style="margin-top:22px" class="quiz"><h3>网球观赛课堂 · 结业试卷</h3>'
+      +'<div class="q-lead">全部为单选题，可反复修改，完成后点击右上角"交卷"</div>'+qs+'</div>';
+    $all('.q-opt').forEach(function(o){
+      o.addEventListener('click',function(){
+        EXAM.sel[+o.getAttribute('data-q')]=+o.getAttribute('data-o');exam();
+      });
+    });
+    $('#handIn').addEventListener('click',function(){
+      for(var i=0;i<FINAL_EXAM.length;i++)if(EXAM.sel[i]===undefined){alert('第 '+(i+1)+' 题尚未作答');return;}
+      EXAM.submitted=true;result();
+    });
+    window.scrollTo(0,0);
+  }
+  function result(){
+    var c=FINAL_EXAM.filter(function(q,qi){return EXAM.sel[qi]===q.a;}).length;
+    var score=Math.round(c/FINAL_EXAM.length*100),pass=score>=70;
+    if(STATE.finalBest===null||score>STATE.finalBest)STATE.finalBest=score;
+    if(pass)STATE.finalPassed=true;
+    saveState();refreshGlobal();renderNav('final');
+    var qs=FINAL_EXAM.map(function(q,qi){
+      var opts=q.opts.map(function(op,oi){
+        var cls='q-opt locked';
+        if(oi===q.a)cls+=' right';else if(oi===EXAM.sel[qi])cls+=' wrong';
+        return '<div class="'+cls+'"><span class="key">'+['A','B','C','D'][oi]+'</span><span>'+op+'</span></div>';
+      }).join('');
+      var ok=EXAM.sel[qi]===q.a;
+      return '<div class="q-item"><div class="q-stem"><span class="qn">'+(qi+1)+'.</span>'+q.q
+        +' '+(ok?'<span style="color:var(--right);font-size:13px">回答正确</span>':'<span style="color:var(--wrong);font-size:13px">回答错误</span>')+'</div>'
+        +opts+'<div class="q-exp show"><b>解析：</b>'+q.exp+'</div></div>';
+    }).join('');
+    var cert=pass?
+      '<div class="cert"><div class="ck">CERTIFICATE OF COMPLETION</div><h3>网球观赛课堂 · 结业证书</h3><div class="line"></div>'
+      +'<p>恭喜你完成从计分规则到战术理解的全部六阶段学习，并通过结业大考。</p>'
+      +'<div class="score-big">'+score+' 分</div><p>答对 '+c+' / 20 题 · 现在你可以独立看懂一场职业网球比赛了</p>'
+      +'<p style="margin-top:14px;color:var(--ink-3);font-size:12.5px">下一步：挑一项正在进行的赛事，按阶段五的方法写一份属于你的观赛战术笔记</p></div>'
+      :'<div class="callout warn" style="margin:20px 0"><span class="ct">未达 70 分及格线</span>本次答对 '+c+'/20 题。建议根据下方解析定位薄弱模块，回到对应阶段复习后再次挑战。</div>';
+    $('#app').innerHTML=
+      '<div class="final-hero"><h2>结业成绩 · '+score+' 分</h2><p>答对 '+c+' / 20 题 · 历史最佳 '+STATE.finalBest+' 分 · '+(pass?'已达到及格线，结业证书如下':'差 '+(14-c>0?14-c:0)+' 题及格，继续加油')+'</p>'
+      +'<div class="hero-actions"><button class="btn btn-primary" id="reExam">再考一次</button><a class="btn btn-ghost" href="#/home">回学习地图</a></div></div>'
+      +cert
+      +'<div class="sec-title">逐题解析</div><div class="quiz">'+qs+'</div>';
+    $('#reExam').addEventListener('click',function(){EXAM.sel={};EXAM.submitted=false;exam();});
+    window.scrollTo(0,0);
+  }
+  if(EXAM.submitted)result();else intro();
+}
+
+/* ================ 路由与初始化 ================ */
+function closeSidebar(){$('#sidebar').classList.remove('open');$('#mask').classList.remove('show');}
+function rememberView(h){STATE.lastView=h;saveState();}
+function router(){
+  var h=location.hash||'#/home';
+  var m=h.match(/^#\/s(\d)$/);
+  if(m){var i=+m[1];if(i>STATE.unlocked){location.hash='#/home';return;}rememberView('#/s'+i);renderNav('s'+i);renderStage(i);}
+  else if(h==='#/final'){rememberView('#/final');renderNav('final');renderFinal();window.scrollTo(0,0);}
+  else{if(h!=='#/home')location.hash='#/home';rememberView('#/home');renderNav('home');renderHome();window.scrollTo(0,0);}
+}
+$('#menuBtn').addEventListener('click',function(){$('#sidebar').classList.add('open');$('#mask').classList.add('show');});
+$('#mask').addEventListener('click',closeSidebar);
+window.addEventListener('hashchange',router);
+(function restoreView(){   // 重新打开时自动回到上次离开的阶段，而不是总从首页开始
+  var h=location.hash;
+  if(!h||h==='#'){location.hash=STATE.lastView||'#/home';}
+})();
+router();
+</script>
+</body>
+</html>
