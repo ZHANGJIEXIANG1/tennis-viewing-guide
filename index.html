@@ -471,6 +471,22 @@ function $(s,r){return (r||document).querySelector(s);}
 function $all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function esc(s){return s;}
+/* 统一回顶：立即归零，并在下一帧/下一拍再补一次，
+   对抗移动端 hash 切换后浏览器“历史滚动恢复”异步把页面拉回底部的问题 */
+function goTop(){
+  function doScroll(){
+    try{
+      window.scrollTo(0,0);
+      if(document.documentElement)document.documentElement.scrollTop=0;
+      if(document.body)document.body.scrollTop=0;
+    }catch(e){}
+  }
+  doScroll();
+  if(typeof window.requestAnimationFrame==='function')window.requestAnimationFrame(doScroll);
+  setTimeout(doScroll,0);
+}
+AppCore.goTop=goTop;
+try{if(window.history&&'scrollRestoration' in window.history)window.history.scrollRestoration='manual';}catch(e){}
 
 /* 导航元数据 */
 var NAV=[
@@ -1214,7 +1230,7 @@ function renderStage(idx){
     +'<div class="goal"><b>本阶段目标：</b>'+s.goal+'</div></div>'+s.html
     +'<div id="hwMount"></div><div id="quizMount"></div>'+stageNav(idx);
   mountSimGame();mountSimTie();renderHW(s);renderQuiz(s);
-  window.scrollTo(0,0);
+  goTop();
 }
 function stageNav(idx){
   var prev=idx>1?'<a href="#/s'+(idx-1)+'">← 上一阶段</a>':'<span></span>';
@@ -1419,7 +1435,7 @@ function renderFinal(){
       for(var i=0;i<FINAL_EXAM.length;i++)if(EXAM.sel[i]===undefined){alert('第 '+(i+1)+' 题尚未作答');return;}
       EXAM.submitted=true;result();
     });
-    window.scrollTo(0,0);
+    goTop();
   }
   function result(){
     var c=FINAL_EXAM.filter(function(q,qi){return EXAM.sel[qi]===q.a;}).length;
@@ -1450,7 +1466,7 @@ function renderFinal(){
       +cert
       +'<div class="sec-title">逐题解析</div><div class="quiz">'+qs+'</div>';
     $('#reExam').addEventListener('click',function(){EXAM.sel={};EXAM.submitted=false;exam();});
-    window.scrollTo(0,0);
+    goTop();
   }
   if(EXAM.submitted)result();else intro();
 }
@@ -1462,8 +1478,8 @@ function router(){
   var h=location.hash||'#/home';
   var m=h.match(/^#\/s(\d)$/);
   if(m){var i=+m[1];if(i>STATE.unlocked){location.hash='#/home';return;}rememberView('#/s'+i);renderNav('s'+i);renderStage(i);}
-  else if(h==='#/final'){rememberView('#/final');renderNav('final');renderFinal();window.scrollTo(0,0);}
-  else{if(h!=='#/home')location.hash='#/home';rememberView('#/home');renderNav('home');renderHome();window.scrollTo(0,0);}
+  else if(h==='#/final'){rememberView('#/final');renderNav('final');renderFinal();goTop();}
+  else{if(h!=='#/home')location.hash='#/home';rememberView('#/home');renderNav('home');renderHome();goTop();}
 }
 $('#menuBtn').addEventListener('click',function(){$('#sidebar').classList.add('open');$('#mask').classList.add('show');});
 $('#mask').addEventListener('click',closeSidebar);

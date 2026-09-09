@@ -66,6 +66,8 @@ export function loadApp(seedStorage = {}, initialHash = '#/home') {
 
   const winListeners = {};
   const scrollCalls = [];
+  const timers = [];
+  const queueTimer = fn => { timers.push(fn); return timers.length; };
   const location = { hash: initialHash };
   const window = {
     location,
@@ -73,9 +75,12 @@ export function loadApp(seedStorage = {}, initialHash = '#/home') {
     document,
     addEventListener(ev, fn) { (winListeners[ev] = winListeners[ev] || []).push(fn); },
     removeEventListener() {},
-    scrollTo(...args) { scrollCalls.push(args); },
-    requestAnimationFrame(fn) { return 0; },
-    setTimeout(fn) { return 0; },
+    scrollTo(...args) {
+      scrollCalls.push(args);
+      if (typeof args[0] === 'number') document.documentElement.scrollTop = args[1] ?? 0;
+    },
+    requestAnimationFrame: queueTimer,
+    setTimeout: queueTimer,
     clearTimeout() {},
     innerWidth: 390,
     history: { scrollRestoration: 'auto' },
@@ -91,7 +96,7 @@ export function loadApp(seedStorage = {}, initialHash = '#/home') {
     alert: m => alerts.push(m),
     console,
     Math, JSON, Date, Object, Array, String, Number, Boolean, RegExp, isNaN, parseInt, parseFloat,
-    setTimeout: () => 0, clearTimeout: () => {}, requestAnimationFrame: () => 0,
+    setTimeout: queueTimer, clearTimeout: () => {}, requestAnimationFrame: queueTimer,
   };
   sandbox.globalThis = sandbox;
 
@@ -103,6 +108,7 @@ export function loadApp(seedStorage = {}, initialHash = '#/home') {
     storage: localStorage,
     alerts,
     scrollCalls,
+    flushTimers() { const pending = timers.splice(0); pending.forEach(fn => { try { fn(); } catch (e) { console.error(e); } }); },
     hashchange() { (winListeners.hashchange || []).forEach(fn => fn()); },
     goto(hash) { location.hash = hash; this.hashchange(); },
   };
