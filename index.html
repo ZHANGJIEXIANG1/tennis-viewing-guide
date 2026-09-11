@@ -27,11 +27,12 @@
   --wrong:#C0492F;
   --gold:#B8893B;
   --radius:14px;
+  --ui-scale:1.3;       /* 整体排版缩放：用户反馈字号偏小，统一放大到 130% */
   --serif:"Noto Serif SC","Songti SC","STSong",serif;
   --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;zoom:var(--ui-scale)}
 body{
   font-family:var(--sans);color:var(--ink);background:var(--paper);
   line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased;
