@@ -337,6 +337,46 @@ td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right
 .pio-row{display:flex;gap:10px;flex-shrink:0}
 .pio-btn{border:1.5px solid var(--deep);background:#fff;color:var(--deep);border-radius:99px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--sans)}
 .pio-btn:hover{background:var(--deep);color:var(--ball)}
+
+/* ============ 温故知新：主动回忆 + 间隔复习 ============ */
+.recall{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin:26px 0}
+.recall h3{font-family:var(--serif);font-size:19px;color:var(--deep);margin-bottom:8px}
+.recall-lead{font-size:14px;color:var(--ink-2);margin-bottom:16px;line-height:1.7}
+.recall-item{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:#FBFCF7;overflow:hidden}
+.recall-item summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:13px 16px;font-size:15px;font-weight:600;color:var(--ink);line-height:1.6}
+.recall-item summary::-webkit-details-marker{display:none}
+.recall-item summary::after{content:'点击展开';margin-left:auto;font-size:12px;font-weight:500;color:var(--ball-deep);flex-shrink:0}
+.recall-item[open] summary::after{content:'收起'}
+.recall-item .rq{display:inline-flex;background:var(--deep);color:var(--ball);font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;flex-shrink:0;margin-top:2px}
+.recall-item .ra{padding:0 16px 14px 16px;font-size:14px;line-height:1.75;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:12px;margin:0 0 2px}
+.recall-item .ra b{color:var(--deep)}
+.rev-card{background:linear-gradient(180deg,#F4F8EC,#EEF4E4);border:1px solid var(--ball-deep);border-radius:var(--radius);padding:22px 26px;margin:18px 0}
+.rev-card.done{background:#EDF4EA;border-color:var(--right)}
+.rev-card h4{font-family:var(--serif);font-size:17px;color:var(--deep);margin-bottom:12px}
+.rev-hint{font-size:14px;color:var(--ink-2);line-height:1.7}
+.rev-dots{display:flex;align-items:center;gap:6px;margin:14px 0;flex-wrap:wrap}
+.rev-dot{display:inline-flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--ink-3);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.rev-dot b{font-size:14px;color:var(--ink-2)}
+.rev-dot.done{background:var(--right);border-color:var(--right);color:#EAF5EC}
+.rev-dot.done b{color:#fff}
+.rev-dot.cur{border-color:var(--ball-deep);background:#FBFBDF}
+.rev-dot.cur b{color:var(--deep)}
+.rev-line{width:22px;height:2px;background:var(--line)}
+.rev-due{font-size:14px;color:var(--deep);font-weight:600;margin:10px 0 14px}
+.rev-next{font-size:13.5px;color:var(--ink-2);margin:10px 0}
+.rev-log{list-style:none;margin-top:10px;font-size:13px;color:var(--ink-2)}
+.rev-log li{padding:5px 0;border-top:1px dashed var(--line)}
+.rev-card.quizing{background:var(--card)}
+.due-panel{background:var(--deep);border-radius:18px;padding:20px 24px;margin:0 0 34px;color:#E9F1E8}
+.due-panel.calm{background:#EDF2E6;color:var(--ink-2);border:1px solid var(--line)}
+.due-panel .due-h{font-family:var(--serif);font-weight:700;font-size:17px;margin-bottom:12px;color:var(--ball)}
+.due-panel.calm .due-h{color:var(--deep)}
+.due-rows{display:flex;flex-direction:column;gap:8px}
+.due-item{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border-radius:10px;padding:11px 16px;text-decoration:none;color:#EEF5EE;font-size:14.5px}
+.due-item:hover{background:rgba(217,226,87,.18)}
+.due-item .due-name{font-weight:700}
+.due-item .due-node{font-size:12.5px;color:var(--ball);background:rgba(0,0,0,.18);border-radius:99px;padding:3px 10px}
+.due-item b{margin-left:auto;color:var(--ball);font-size:13.5px}
 footer.foot{text-align:center;color:var(--ink-3);font-size:12.5px;padding:30px 0 0;border-top:1px solid var(--line);margin-top:50px}
 
 /* ============ 响应式 ============ */
@@ -356,6 +396,10 @@ footer.foot{text-align:center;color:var(--ink-3);font-size:12.5px;padding:30px 0
   .ladder .rung::after{right:-15px;width:13px}
   .tier .lab{width:86px}
   .tier .pts{width:70px}
+  .recall,.rev-card{padding:18px 16px}
+  .due-panel{padding:16px 18px;border-radius:14px}
+  .rev-dot{padding:7px 10px}
+  .rev-line{width:12px}
 }
 </style>
 </head>
@@ -395,7 +439,7 @@ footer.foot{text-align:center;color:var(--ink-3);font-size:12.5px;padding:30px 0
 var STORE_KEY='tennis-class-progress-v1';
 var STORE_BAK=STORE_KEY+'.bak';   // 备份存档：主存档损坏/被清理时兜底，避免进度一夜清零
 var STORE_VER=1;
-function defaultState(){return {unlocked:1,quiz:{},hw:{},finalBest:null,finalPassed:false,lastView:null};}
+function defaultState(){return {unlocked:1,quiz:{},hw:{},review:{},finalBest:null,finalPassed:false,lastView:null};}
 function safeParse(s){try{return JSON.parse(s);}catch(e){return null;}}
 /* 健壮合并：字段逐个校验，脏数据/缺字段都能回退到安全值 */
 function mergeState(saved){
@@ -404,6 +448,7 @@ function mergeState(saved){
   if(Number.isInteger(saved.unlocked)&&saved.unlocked>=1&&saved.unlocked<=7)base.unlocked=saved.unlocked;
   if(saved.quiz&&typeof saved.quiz==='object')base.quiz=saved.quiz;
   if(saved.hw&&typeof saved.hw==='object')base.hw=saved.hw;
+  if(saved.review&&typeof saved.review==='object')base.review=saved.review;
   if(typeof saved.finalBest==='number')base.finalBest=saved.finalBest;
   if(saved.finalPassed===true)base.finalPassed=true;
   if(typeof saved.lastView==='string')base.lastView=saved.lastView;
@@ -445,14 +490,52 @@ function b64decode(s){s=String(s).replace(/[^A-Za-z0-9+/]/g,'');var b=[];
     b.push((n>>16)&255);if(s[i+2]&&s[i+2]!=='=')b.push((n>>8)&255);if(s[i+3]&&s[i+3]!=='=')b.push(n&255);}return fromUtf8(b);}
 /* ---- 可单测的核心逻辑 ---- */
 var AppCore={};
-AppCore.recordStageQuiz=function(state,stageId,stageIndex,correct,total,sel){
+AppCore.nowIso=function(){
+  var d=new Date(),p=function(x){return ('0'+x).slice(-2);};
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+};
+AppCore.recordStageQuiz=function(state,stageId,stageIndex,correct,total,sel,nowIso){
   var score=Math.round(correct/total*100),pass=score>=80;
   state.quiz[stageId]={score:score,passed:pass,sel:sel||{}};
   if(pass&&stageIndex<6)state.unlocked=Math.max(state.unlocked,stageIndex+1);
+  if(pass){if(!state.review)state.review={};this.ensureReview(state.review,stageId,nowIso||this.nowIso());}
   return {score:score,passed:pass};
 };
+/* ---- 21 天间隔复习（艾宾浩斯简化：学后 D+1 / D+3 / D+7 三轮主动回忆） ---- */
+var REVIEW_NODES=[1,3,7];
+var REVIEW_NODE_LABEL={1:'第 1 轮 · 学后第 1 天',3:'第 2 轮 · 学后第 3 天',7:'第 3 轮 · 学后第 7 天'};
+function dayNum(ymd){var p=String(ymd).split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])/86400000;}
+function addDayStr(ymd,n){var p=String(ymd).split('-');var t=Date.UTC(+p[0],+p[1]-1,+p[2])+n*86400000;return new Date(t).toISOString().slice(0,10);}
+AppCore.todayStr=function(){var d=new Date(),p=function(x){return ('0'+x).slice(-2);};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());};
+AppCore.ensureReview=function(reviewMap,stageId,nowIso){
+  if(!reviewMap[stageId])reviewMap[stageId]={passedAt:nowIso,level:0,log:[]};
+  return reviewMap[stageId];
+};
+AppCore.reviewStatus=function(entry,today){
+  if(!entry)return {available:false,done:false,due:false,level:0,dueNode:null,nextDate:null,daysUntil:null};
+  var level=entry.level||0;
+  if(level>=REVIEW_NODES.length)return {available:true,done:true,due:false,level:level,dueNode:null,nextDate:null,daysUntil:0};
+  var node=REVIEW_NODES[level],next=addDayStr(String(entry.passedAt).slice(0,10),node);
+  var daysUntil=dayNum(next)-dayNum(today);
+  return {available:true,done:false,due:daysUntil<=0,level:level,dueNode:node,nextDate:next,daysUntil:daysUntil};
+};
+AppCore.applyReview=function(entry,score,pass,nowIso,today){
+  var st=this.reviewStatus(entry,today);
+  if(!st.available||st.done||!st.due||!pass)return {advanced:false,status:st};
+  entry.level=st.level+1;entry.log=entry.log||[];
+  entry.log.push({at:nowIso,node:st.dueNode,score:score});
+  return {advanced:true,status:this.reviewStatus(entry,today)};
+};
+AppCore.dueList=function(state,today){
+  var out=[];
+  for(var i=0;i<STAGES.length;i++){
+    var s=STAGES[i],q=state.quiz[s.id],e=state.review&&state.review[s.id];
+    if(q&&q.passed&&e){var st=this.reviewStatus(e,today);if(st.due)out.push({id:s.id,title:s.title,level:st.level,dueNode:st.dueNode,nextDate:st.nextDate});}
+  }
+  return out;
+};
 AppCore.exportProgress=function(state){
-  var pick={v:STORE_VER,unlocked:state.unlocked,quiz:state.quiz,hw:state.hw,
+  var pick={v:STORE_VER,unlocked:state.unlocked,quiz:state.quiz,hw:state.hw,review:state.review,
     finalBest:state.finalBest,finalPassed:state.finalPassed,lastView:state.lastView};
   return 'TENNIS1:'+b64encode(JSON.stringify(pick));
 };
@@ -461,7 +544,7 @@ AppCore.importProgress=function(code,state){
     if(typeof code!=='string'||code.indexOf('TENNIS1:')!==0)return {ok:false,msg:'bad-code'};
     var obj=safeParse(b64decode(code.slice(7)));
     var m=mergeState(obj);
-    state.unlocked=m.unlocked;state.quiz=m.quiz;state.hw=m.hw;
+    state.unlocked=m.unlocked;state.quiz=m.quiz;state.hw=m.hw;state.review=m.review;
     state.finalBest=m.finalBest;state.finalPassed=m.finalPassed;state.lastView=m.lastView;
     saveState();return {ok:true};
   }catch(e){return {ok:false,msg:String(e)};}
@@ -1104,6 +1187,54 @@ var STAGES=[
 ];
 
 /* ================================================================
+   温故知新 · 主动回忆清单（先在脑中作答，再展开要点对照）
+================================================================ */
+var RECHECK={
+  s1:[
+    {q:'分、局、盘、比赛是什么关系？',a:'“分”累计成“局”（一局内按 0/15/30/40 计）；“局”累计成“盘”（通常先到 6 局且净胜 2 局）；“盘”累计成“比赛”，男单大满贯五盘三胜、其余多数三盘两胜。'},
+    {q:'40:40 之后发生什么？',a:'进入平分 deuce，必须有一方连赢 2 分：先赢 1 分叫占先 AD，再赢即拿下本局；占先后丢分则回到平分，如此循环。'},
+    {q:'什么时候打抢七？怎么赢？',a:'一盘战到 6:6 时打抢七（tiebreak），直接按 1、2、3 计分，先到 7 分且净胜 2 分者赢下这一盘，盘分记 7:6。'},
+    {q:'记分牌上的 7:6(5)，括号里是什么？',a:'括号内是抢七的小分，表示赢方在抢七中拿到 7 分、输方拿到 5 分。'},
+    {q:'决胜盘也一直打长盘吗？',a:'不是。自 2023 年起四大满贯统一：决胜盘战到 6:6 后打“抢十”，先到 10 分且净胜 2 分者获胜。'}
+  ],
+  s2:[
+    {q:'一发和二发有什么区别？',a:'每一分有两次发球机会：一发失误不直接丢分、还有二发；二发再失误就是双误，这一分直接送给对手。'},
+    {q:'ACE、制胜分、双误分别是什么？',a:'ACE 是发球直接得分、对手连球都没碰到；制胜分是主动打出、对手无法触及的得分；双误是两次发球都失败、白送一分。'},
+    {q:'保发和破发为什么是“胜负货币”？',a:'保发是赢下自己的发球局，破发是赢下对手的发球局。职业比赛保发相对容易，谁先完成破发往往就掌握整盘主动。'},
+    {q:'破发点、盘点、赛点怎么区分？',a:'再赢一分就破掉对手发球局=破发点；再赢一分就拿下这一盘=盘点（盘末点）；再赢一分就赢得整场比赛=赛点（冠军点）。'},
+    {q:'发球为什么要发对角、如何轮换？',a:'规则要求把球发进斜对角的发球区；按比分左右区交替发球，一局结束后双方交换发球权，抢七中按特殊次序轮换。'}
+  ],
+  s3:[
+    {q:'三种场地的球速与弹跳有何不同？',a:'硬地球速中等、弹跳规律；红土球速慢、弹跳高，利于防守与多拍相持；草地球速最快、弹跳低而不规则，利于发球上网。'},
+    {q:'四大满贯按时间怎么排？',a:'1 月澳网（硬地）→ 5—6 月法网（红土）→ 6—7 月温网（草地）→ 8—9 月美网（硬地）。'},
+    {q:'唯一的红土大满贯是哪个，考验什么？',a:'法网（罗兰·加洛斯，巴黎）。慢场地拉长回合，最考验体能、耐心与相持能力。'},
+    {q:'温网最鲜明的特点？',a:'唯一的草地大满贯，要求球员全白着装，球速最快、发球优势大，也最容易爆冷。'},
+    {q:'澳网与美网都是硬地，差别在哪？',a:'澳网在墨尔本、典型蓝色硬地；美网在纽约、夜场文化浓厚，两者决胜盘如今都在 6:6 后采用抢十。'}
+  ],
+  s4:[
+    {q:'ATP、WTA、ITF 各管什么？',a:'ATP 管男子职业巡回赛，WTA 管女子职业巡回赛，ITF 管大满贯、戴维斯杯/比利·简·金杯及基层与规则。'},
+    {q:'男子赛事级别与冠军积分？',a:'大满贯 2000 分最高，其后是年终总决赛、大师赛（1000）、500 赛、250 赛，级别越高积分和阵容越强。'},
+    {q:'世界排名是怎么算的？',a:'以过去 52 周（约一年）内有效赛事积分滚动累加，每周更新，旧成绩到期会被扣除，并非年度清零。'},
+    {q:'128 签要连赢几场夺冠？',a:'7 场。每轮淘汰一半：128→64→32→16→8→4→2→1。'},
+    {q:'种子、外卡、轮空是什么？',a:'种子是高排名选手的排位保护、避免高手过早相遇；外卡是组委会破格发放的参赛名额；轮空是首轮免赛直接晋级。'}
+  ],
+  s5:[
+    {q:'上旋、切削（下旋）、平击各有什么效果？',a:'上旋弧线高、过网安全、落地前冲弹跳高；切削下旋球低平慢、用于防守和节奏变化；平击速度快但容错低。'},
+    {q:'一分球的战术链条是怎样的？',a:'先用发球或回球建立主动，再用角度和深度反复调动对手、制造空当，最后上网截击或大角度一击终结。'},
+    {q:'怎么一眼看出谁在压制谁？',a:'看站位与击球点：谁更靠前、更早击球、让对手频繁奔跑救球，谁就在进攻压制。'},
+    {q:'进攻位和防守位如何转换？',a:'站进场内、高点击球属于进攻位；被拉开到底线之后、被动扑救属于防守位，攻防在每一分内反复切换。'},
+    {q:'常见的球员风格有哪些？',a:'底线相持型、发球上网型、全场进攻型、防守反击型；不同风格相克，正是对决看点。'}
+  ],
+  s6:[
+    {q:'技术统计页最该看哪几项？',a:'一发成功率、一发/二发得分率、破发点转化率，以及制胜分与非受迫失误的差值，比总得分更能反映走势。'},
+    {q:'鹰眼挑战怎么用？',a:'球员每盘有有限次数对判罚提出挑战，挑战成功不扣次数、失败扣一次，抢七或长盘阶段有时追加一次。'},
+    {q:'什么是非受迫失误？',a:'在没有受到对手压迫的情况下自己把球打飞或下网，它的多少直接反映状态起伏。'},
+    {q:'现场观赛最基本的礼仪？',a:'一分进行中保持安静、不走动，球员发球时尤其安静；成“死球”后再鼓掌、入座或欢呼。'},
+    {q:'love、break、bagel 这些黑话什么意思？',a:'love 指零分，break 指破发，bagel（送蛋）指 6:0，breadstick 指 6:1，double bagel 即两盘都是 6:0。'}
+  ]
+};
+
+/* ================================================================
    结业考试题库（20 题，综合六阶段）
 ================================================================ */
 var FINAL_EXAM=[
@@ -1166,6 +1297,12 @@ function renderHome(){
     if(!(STATE.quiz[STAGES[i].id]&&STATE.quiz[STAGES[i].id].passed)){nextIdx=i+1;break;}
     if(i===STAGES.length-1)nextIdx=7;
   }
+  var dueToday=AppCore.dueList(STATE,AppCore.todayStr());
+  var duePanel=pc===0?'':(dueToday.length
+    ? '<div class="due-panel"><div class="due-h">今日温故 · 有 '+dueToday.length+' 个阶段到了间隔复习日</div><div class="due-rows">'
+      +dueToday.map(function(d){return '<a class="due-item" href="#/'+d.id+'"><span class="due-name">'+d.title.split('：')[0]+'</span><span class="due-node">'+REVIEW_NODE_LABEL[d.dueNode]+'</span><b>去复习 →</b></a>';}).join('')
+      +'</div></div>'
+    : '<div class="due-panel calm">今天没有到期的复习，按学后 1·3·7 天的节奏，看球时随手回忆即可。</div>');
   var cards=STAGES.map(function(s){
     var i=STAGES.indexOf(s)+1;
     var locked=i>STATE.unlocked;
@@ -1183,6 +1320,7 @@ function renderHome(){
     +'<div class="hero-actions"><a class="btn btn-primary" href="#/s'+Math.min(nextIdx,6)+'">'
     +(pc===0?'开始第 01 阶段':(nextIdx===7?'复习任意阶段':'继续：第 0'+nextIdx+' 阶段'))+'</a>'
     +'<a class="btn btn-ghost" href="#/final">直接挑战结业考</a></div></div>'
+    +duePanel
     +'<div class="sec-title">六阶段学习路径</div>'
     +'<div class="sec-lead">建议按顺序学习；阶段测验正确率 ≥ 80% 自动解锁下一阶段。</div>'
     +'<div class="path-grid">'+cards+'</div>'
@@ -1229,9 +1367,92 @@ function renderStage(idx){
   $('#app').innerHTML=
     '<div class="stage-head"><div class="no">STAGE '+s.no+'</div><h2>'+s.title+'</h2>'
     +'<div class="goal"><b>本阶段目标：</b>'+s.goal+'</div></div>'+s.html
-    +'<div id="hwMount"></div><div id="quizMount"></div>'+stageNav(idx);
-  mountSimGame();mountSimTie();renderHW(s);renderQuiz(s);
+    +'<div id="hwMount"></div><div id="quizMount"></div><div id="reviewMount"></div>'+stageNav(idx);
+  mountSimGame();mountSimTie();renderHW(s);renderQuiz(s);renderReview(s);
   goTop();
+}
+/* ================ 温故知新：主动回忆 + 21 天间隔复习 ================ */
+function reviewNodeDots(entry){
+  return '<div class="rev-dots">'+REVIEW_NODES.map(function(n,i){
+    var cls=i<(entry&&entry.level||0)?'done':(i===(entry&&entry.level||0)?'cur':'');
+    var lab={1:'D+1',3:'D+3',7:'D+7'}[n];
+    return '<span class="rev-dot '+cls+'"><b>'+lab+'</b>'+(cls==='done'?'已完成':(cls==='cur'?'进行中':'待复习'))+'</span>';
+  }).join('<i class="rev-line"></i>')+'</div>';
+}
+function renderReview(s){
+  var mount=$('#reviewMount');if(!mount)return;
+  var recall='<div class="recall"><h3>温故知新 · 主动回忆</h3>'
+    +'<p class="recall-lead">先合上讲解、在脑中回答下面的问题，再点开要点对照。主动回忆（Active Recall）比反复阅读更能把知识留在长期记忆里。</p>'
+    +(RECHECK[s.id]||[]).map(function(it,i){
+      return '<details class="recall-item"><summary><span class="rq">问题 '+(i+1)+'</span>'+it.q+'</summary><div class="ra"><b>要点：</b>'+it.a+'</div></details>';
+    }).join('')+'</div>';
+  function planCard(){
+    var passed=STATE.quiz[s.id]&&STATE.quiz[s.id].passed;
+    if(!passed)return '<div class="rev-card"><h4>21 天间隔复习计划</h4>'
+      +'<p class="rev-hint">通过本阶段测验后自动开启：在学后的第 1、3、7 天各做一次主动回忆与复习测试，三轮达标即转入长期记忆。</p></div>';
+    var entry=STATE.review[s.id],today=AppCore.todayStr(),st=AppCore.reviewStatus(entry,today);
+    if(st.done){
+      return '<div class="rev-card done"><h4>已完成三轮间隔复习</h4><p class="rev-hint">D+1 / D+3 / D+7 全部达标，这一阶段已进入长期记忆，之后看比赛时自然巩固即可。</p>'+reviewLog(entry)+'</div>';
+    }
+    var body=reviewNodeDots(entry);
+    if(st.due){
+      body+='<p class="rev-due">今天该做「'+REVIEW_NODE_LABEL[st.dueNode]+'」，先做上面的主动回忆，再用下面的复习小测检验。</p>'
+        +'<button class="btn btn-primary" id="rvStart">开始复习小测（本阶段 5 题）</button>';
+    }else{
+      body+='<p class="rev-next">下一轮：'+st.nextDate+'（还有 '+st.daysUntil+' 天）。这期间看球时可以随手回忆本阶段要点。</p>';
+    }
+    return '<div class="rev-card"><h4>21 天间隔复习计划 · 学于 '+String(entry.passedAt).slice(0,10)+'</h4>'+body+'</div>';
+  }
+  function reviewLog(entry){
+    if(!entry.log||!entry.log.length)return '';
+    return '<ul class="rev-log">'+entry.log.map(function(l){return '<li>'+String(l.at).slice(0,10).replace(/-/g,'/')+' · '+(REVIEW_NODE_LABEL[l.node]||('第'+l.node+'天'))+' · 复习得分 '+l.score+'</li>';}).join('')+'</ul>';
+  }
+  function paintShell(){mount.innerHTML=recall+'<div id="rvCard">'+planCard()+'</div>';bindStart();}
+  function bindStart(){
+    var b=$('#rvStart',mount);if(b)b.addEventListener('click',startQuiz);
+  }
+  function startQuiz(){
+    var qs=shuffle(s.quiz),sel={},submitted=false;
+    function letter(i){return ['A','B','C','D'][i];}
+    function paint(){
+      var correct=0;
+      var list=qs.map(function(q,qi){
+        var opts=q.opts.map(function(op,oi){
+          var cls='q-opt';
+          if(submitted){cls+=' locked';if(oi===q.a)cls+=' right';else if(oi===sel[qi])cls+=' wrong';}
+          else if(sel[qi]===oi)cls+=' sel';
+          return '<div class="'+cls+'" data-q="'+qi+'" data-o="'+oi+'"><span class="key">'+letter(oi)+'</span><span>'+op+'</span></div>';
+        }).join('');
+        if(submitted&&sel[qi]===q.a)correct++;
+        return '<div class="q-item"><div class="q-stem"><span class="qn">'+(qi+1)+'</span>'+q.q+'</div>'+opts
+          +(submitted?'<div class="q-exp show"><b>解析：</b>'+q.exp+'（正确答案 '+letter(q.a)+'）</div>':'')+'</div>';
+      }).join('');
+      var actions;
+      if(submitted){
+        var score=Math.round(correct/qs.length*100),pass=score>=80;
+        actions='<div class="quiz-score '+(pass?'pass':'fail')+'">复习得分 '+correct+'/'+qs.length+' · '+score+' 分 · '+(pass?'达到 80 分回忆线':'未达 80 分，今天可再试一次')+'</div>';
+        var card=$('#rvCard',mount);
+        if(card){
+          var entry=STATE.review[s.id],r=AppCore.applyReview(entry,score,pass,AppCore.nowIso(),AppCore.todayStr());
+          saveState();renderNav(location.hash.replace('#/',''));refreshGlobal();
+          actions+=r.advanced
+            ? '<p class="rev-next">本轮通过，下一轮复习已安排在 '+r.status.nextDate+'。</p>'
+            : (pass?'':'<p class="rev-next">别着急，先看解析与上方主动回忆，稍后再测一次。</p>');
+        }
+        actions+='<button class="btn btn-line" id="rvBack">返回复习计划</button>'+(pass?'':' <button class="btn btn-dark" id="rvAgain">再测一次</button>');
+      }else{
+        actions='<button class="btn btn-dark" id="rvHand">提交复习答卷</button><span style="font-size:13px;color:var(--ink-3)">回忆线：4/5（80%）</span>';
+      }
+      var card=$('#rvCard',mount);
+      card.innerHTML='<div class="rev-card quizing"><h4>复习小测 · '+s.title.split('：')[0]+'</h4><div class="q-lead">不看讲解独立作答，检验这一阶段是否真正记住</div>'+list+'<div class="quiz-actions">'+actions+'</div></div>';
+      $all('.q-opt',card).forEach(function(o){o.addEventListener('click',function(){if(submitted)return;sel[+o.getAttribute('data-q')]=+o.getAttribute('data-o');paint();});});
+      var hb=$('#rvHand',card);if(hb)hb.addEventListener('click',function(){for(var i=0;i<qs.length;i++)if(sel[i]===undefined){alert('第 '+(i+1)+' 题还没作答');return;}submitted=true;paint();});
+      var bk=$('#rvBack',card);if(bk)bk.addEventListener('click',paintShell);
+      var ag=$('#rvAgain',card);if(ag)ag.addEventListener('click',startQuiz);
+    }
+    paint();
+  }
+  paintShell();
 }
 function stageNav(idx){
   var prev=idx>1?'<a href="#/s'+(idx-1)+'">← 上一阶段</a>':'<span></span>';
