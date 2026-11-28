@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>网球观赛课堂 · 从记分牌到战术板的六步入门</title>
+<title>网球观赛课堂 · 六步看懂网球 + 裁判模式</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
 /* ============ 设计令牌 ============ */
@@ -379,6 +379,156 @@ td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right
 .due-item b{margin-left:auto;color:var(--ball);font-size:13.5px}
 footer.foot{text-align:center;color:var(--ink-3);font-size:12.5px;padding:30px 0 0;border-top:1px solid var(--line);margin-top:50px}
 
+/* ============ 裁判模式 ============ */
+/* 首页入口 */
+.ref-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+  background:linear-gradient(135deg,var(--deep) 0%,#1C523D 100%);color:#EAF2E9;
+  border-radius:18px;padding:24px 28px;margin:0 0 34px;position:relative;overflow:hidden;
+}
+.ref-cta::after{
+  content:"";position:absolute;right:-50px;bottom:-80px;width:220px;height:220px;border-radius:50%;
+  border:2px solid rgba(217,226,87,.25);box-shadow:0 0 0 30px rgba(217,226,87,.05);
+}
+.ref-cta .rc-kicker{font-size:11.5px;letter-spacing:3px;color:var(--ball);font-weight:700}
+.ref-cta h3{font-family:var(--serif);font-size:23px;line-height:1.35;color:#fff;margin:5px 0 4px}
+.ref-cta p{font-size:13.5px;color:#BCCDBF;max-width:540px}
+.ref-cta .rc-side{display:flex;align-items:center;gap:18px;position:relative;z-index:2;flex-wrap:wrap}
+.ref-cta .rc-stat{text-align:center;min-width:58px}
+.ref-cta .rc-stat b{display:block;font-family:var(--serif);font-size:25px;color:var(--ball);line-height:1.2}
+.ref-cta .rc-stat span{font-size:11px;color:#9DB5A6;letter-spacing:.5px}
+
+/* 裁判页 Hero */
+.ref-hero{padding:46px 44px}
+.ref-hero h2{max-width:620px}
+.ref-hero .kicker{font-size:11.5px;letter-spacing:2px}
+.ref-h2-tail{display:inline}
+.ref-hero .ref-stats{display:flex;gap:30px;margin:22px 0 4px;position:relative;z-index:2;flex-wrap:wrap}
+.ref-stats div{font-size:12px;color:#9DB5A6}
+.ref-stats b{display:block;font-family:var(--serif);font-size:27px;color:var(--ball);line-height:1.15}
+
+/* 速查卡 */
+.ref-cheat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:0 0 30px;overflow:hidden}
+.ref-cheat summary{
+  list-style:none;cursor:pointer;padding:15px 22px;background:#F6F9F1;
+  font-family:var(--serif);font-weight:700;font-size:16px;color:var(--deep);display:flex;align-items:center;gap:10px;
+}
+.ref-cheat summary::-webkit-details-marker{display:none}
+.ref-cheat summary::after{content:'收起';margin-left:auto;font-size:12px;color:var(--ball-deep);font-family:var(--sans);font-weight:600}
+.ref-cheat:not([open]) summary::after{content:'展开'}
+.ref-cheat[open] summary{border-bottom:1px solid var(--line)}
+.ref-cheat-body{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;padding:20px 24px 22px}
+.ref-cheat h4{font-family:var(--serif);font-size:16px;color:var(--deep);margin-bottom:10px}
+.ref-cheat ul,.ref-cheat ol{margin-left:20px;font-size:13px;color:var(--ink-2);line-height:1.7}
+.ref-cheat li{margin-bottom:7px}
+.ref-note{font-size:12.5px;color:var(--ink-3);background:#F6F8F0;border-radius:8px;padding:9px 12px;margin-top:12px;line-height:1.65}
+.ref-flow li::marker{color:var(--ball-deep);font-weight:700}
+.ref-quality{margin-top:12px;font-size:12.5px;color:var(--deep-2);font-weight:700;letter-spacing:.5px}
+
+/* 赛程 + 题面 */
+.ref-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start;min-width:0}
+.ref-rail{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:16px;min-width:0;overflow:hidden}
+.ref-rail-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--ink-3);padding:0 4px}
+.ref-rail-head b{font-family:var(--serif);font-size:16px;color:var(--deep)}
+.ref-rail-bar{height:5px;background:var(--paper-2);border-radius:99px;overflow:hidden;margin:10px 4px 12px}
+.ref-rail-bar i{display:block;height:100%;background:var(--ball-deep);border-radius:99px;transition:width .4s}
+.ref-rail-list{display:flex;flex-direction:column;gap:5px}
+.ref-mi{
+  display:flex;align-items:center;gap:9px;padding:9px 9px;border-radius:9px;background:#F8FAF4;
+  border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s;
+}
+.ref-mi:hover{background:#F1F5E8;border-color:var(--line)}
+.ref-mi.active{background:var(--deep);border-color:var(--deep);color:#fff}
+.ref-mi.active:hover{background:var(--deep)}
+.ref-mi.locked{opacity:.42;cursor:not-allowed}
+.ref-mi.locked:hover{background:#F8FAF4;border-color:transparent}
+.ref-mi-n{
+  width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  background:var(--paper-2);color:var(--deep);font-family:var(--serif);font-size:12px;font-weight:700;
+}
+.ref-mi.active .ref-mi-n{background:var(--ball);color:var(--deep)}
+.ref-mi.done .ref-mi-n{background:var(--right);color:#fff}
+.ref-mi-body{min-width:0;flex:1}
+.ref-mi-title{display:block;font-size:12.5px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ref-mi-sub{display:block;font-size:10.5px;color:var(--ink-3);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ref-mi.active .ref-mi-sub{color:#BCCDBF}
+.ref-mi-score{font-size:10.5px;color:var(--ink-3);white-space:nowrap;flex-shrink:0}
+.ref-mi.done .ref-mi-score{color:var(--right);font-weight:700}
+.ref-mi.active .ref-mi-score{color:var(--ball)}
+.ref-reset{
+  width:100%;margin-top:12px;border:1px dashed var(--line);background:transparent;color:var(--ink-3);
+  border-radius:8px;padding:8px 10px;font-size:11.5px;cursor:pointer;font-family:var(--sans);
+}
+.ref-rail-hint{display:none}
+.ref-reset:hover{border-color:var(--deep);color:var(--deep)}
+
+.ref-stage{min-width:0}
+.ref-stage-head{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:14px}
+.ref-kicker{font-size:11px;letter-spacing:2px;color:var(--ball-deep);font-weight:700}
+.ref-stage-head h2{font-family:var(--serif);font-size:25px;line-height:1.3;color:var(--deep);margin:4px 0 2px}
+.ref-sub{font-size:13px;color:var(--ink-3)}
+.ref-tags{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 0}
+.ref-tag{font-size:10.5px;background:var(--paper-2);color:var(--deep-2);padding:2px 8px;border-radius:99px;font-weight:600}
+.ref-brief{
+  font-size:13px;color:var(--ink-2);line-height:1.65;background:#F7F9F1;
+  border-left:3px solid var(--ball-deep);border-radius:0 8px 8px 0;padding:9px 12px;margin-top:12px;
+}
+.ref-log{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:9px}
+.ref-log-label{font-size:10.5px;color:var(--ink-3);font-weight:700;margin:0 3px 0 0}
+.ref-log-item{
+  display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;
+  border-radius:6px;background:var(--deep);color:var(--ball);font-size:10.5px;font-weight:700;
+}
+.ref-quiz{margin:0 0 10px}
+.ref-quiz h3{font-size:17px}
+.ref-hint{font-size:12px;color:var(--ink-3)}
+
+/* 本场结果 / 总成绩 */
+.ref-result{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px}
+.ref-result-top{display:flex;gap:24px;align-items:center;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:18px}
+.ref-result-score{font-family:Georgia,serif;font-size:54px;font-weight:700;color:var(--deep);line-height:1}
+.ref-result-score small{font-size:19px;color:var(--ink-3);font-weight:400}
+.ref-result-top h3{font-family:var(--serif);font-size:20px;color:var(--deep)}
+.ref-result-top p{font-size:13px;color:var(--ink-2);margin-top:4px;max-width:480px}
+.ref-result-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.ref-wrong{margin-top:8px}
+.ref-wrong h4{font-family:var(--serif);font-size:16px;color:var(--deep);margin-bottom:8px}
+.ref-wrong-item{
+  background:#FAF7F1;border:1px solid #EADFD0;border-radius:9px;padding:11px 13px;margin-bottom:8px;
+  font-size:13px;color:var(--ink-2);line-height:1.6;
+}
+.ref-wrong-item b{color:var(--clay);margin-right:6px}
+.ref-wrong-item span{display:block;font-size:11.5px;color:var(--ink-3);margin:3px 0}
+.ref-wrong-item p{font-size:12.5px;color:var(--ink-2)}
+.ref-allgood{font-size:13px;color:var(--right);font-weight:600}
+
+.nav a.ref-link{background:rgba(217,226,87,.08);border:1px solid rgba(217,226,87,.28)}
+.nav a.ref-link:hover{background:rgba(217,226,87,.16)}
+.nav a.ref-link.active{background:var(--ball);border-color:var(--ball)}
+.nav a.ref-link.active .nav-sub{color:var(--deep-2);opacity:.9}
+
+@media (max-width:960px){
+  .ref-cta{padding:20px 18px}
+  .ref-cta h3{font-size:20px}
+  .ref-cta .rc-kicker{letter-spacing:1.5px;font-size:10.5px}
+  .ref-cta .rc-side{width:100%;justify-content:flex-start}
+  .ref-hero{padding:34px 24px}
+  .hero.ref-hero h2{font-size:25px}
+  .ref-hero .kicker{letter-spacing:1px;font-size:10.5px}
+  .ref-h2-tail{display:block}
+  .ref-hero .ref-stats{gap:20px}
+  .ref-cheat-body{grid-template-columns:1fr;gap:16px;padding:16px 18px}
+  .ref-layout{grid-template-columns:1fr}
+  .ref-rail{position:static;padding:12px;width:100%;min-width:0;overflow:hidden}
+  .ref-rail-list{display:flex;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px;max-width:100%}
+  .ref-rail-hint{display:block;font-size:11px;color:var(--ink-3);text-align:center;margin-top:8px}
+  .ref-mi{min-width:180px;flex:0 0 auto}
+  .ref-stage-head{padding:17px 16px}
+  .ref-stage-head h2{font-size:22px}
+  .ref-result{padding:20px 18px}
+  .ref-result-score{font-size:44px}
+}
+
 /* ============ 响应式 ============ */
 @media (max-width:960px){
   .sidebar{transform:translateX(-100%);transition:transform .28s;box-shadow:0 0 40px rgba(0,0,0,.3)}
@@ -437,9 +587,10 @@ footer.foot{text-align:center;color:var(--ink-3);font-size:12.5px;padding:30px 0
    状态与存储
 ================================================================ */
 var STORE_KEY='tennis-class-progress-v1';
+var REF_MATCH_COUNT=10;
 var STORE_BAK=STORE_KEY+'.bak';   // 备份存档：主存档损坏/被清理时兜底，避免进度一夜清零
 var STORE_VER=1;
-function defaultState(){return {unlocked:1,quiz:{},hw:{},review:{},finalBest:null,finalPassed:false,lastView:null};}
+function defaultState(){return {unlocked:1,quiz:{},hw:{},review:{},finalBest:null,finalPassed:false,lastView:null,referee:defaultRefState()};}
 function safeParse(s){try{return JSON.parse(s);}catch(e){return null;}}
 /* 健壮合并：字段逐个校验，脏数据/缺字段都能回退到安全值 */
 function mergeState(saved){
@@ -452,6 +603,7 @@ function mergeState(saved){
   if(typeof saved.finalBest==='number')base.finalBest=saved.finalBest;
   if(saved.finalPassed===true)base.finalPassed=true;
   if(typeof saved.lastView==='string')base.lastView=saved.lastView;
+  base.referee=mergeRefState(saved.referee);
   return base;
 }
 function loadState(){
@@ -536,7 +688,7 @@ AppCore.dueList=function(state,today){
 };
 AppCore.exportProgress=function(state){
   var pick={v:STORE_VER,unlocked:state.unlocked,quiz:state.quiz,hw:state.hw,review:state.review,
-    finalBest:state.finalBest,finalPassed:state.finalPassed,lastView:state.lastView};
+    finalBest:state.finalBest,finalPassed:state.finalPassed,lastView:state.lastView,referee:state.referee};
   return 'TENNIS1:'+b64encode(JSON.stringify(pick));
 };
 AppCore.importProgress=function(code,state){
@@ -545,7 +697,7 @@ AppCore.importProgress=function(code,state){
     var obj=safeParse(b64decode(code.slice(7)));
     var m=mergeState(obj);
     state.unlocked=m.unlocked;state.quiz=m.quiz;state.hw=m.hw;state.review=m.review;
-    state.finalBest=m.finalBest;state.finalPassed=m.finalPassed;state.lastView=m.lastView;
+    state.finalBest=m.finalBest;state.finalPassed=m.finalPassed;state.lastView=m.lastView;state.referee=m.referee;
     saveState();return {ok:true};
   }catch(e){return {ok:false,msg:String(e)};}
 };
@@ -580,7 +732,8 @@ var NAV=[
   {id:'s3',no:'03',name:'场地与四大满贯',sub:'硬地·红土·草地'},
   {id:'s4',no:'04',name:'赛事体系与排名',sub:'ATP/WTA与签表'},
   {id:'s5',no:'05',name:'战术看懂比赛',sub:'读懂场上博弈'},
-  {id:'s6',no:'06',name:'进阶观赛手册',sub:'数据·礼仪·资源'}
+  {id:'s6',no:'06',name:'进阶观赛手册',sub:'数据·礼仪·资源'},
+  {id:'referee',no:'R',name:'裁判模式',sub:'10 场 · 42 题'}
 ];
 
 var STAGES=[
@@ -1259,6 +1412,665 @@ var FINAL_EXAM=[
   {q:'WTA 是哪个群体的职业巡回赛组织？',opts:['男子职业球员','女子职业球员','青少年球员','退役球员'],a:1,exp:'WTA（女子网球协会）运营女子职业巡回赛与排名，1973 年由比利·简·金等人推动创立。'},
   {q:'想看懂战术复盘，下列观看方式最有效的是？',opts:['只看集锦里的制胜分','关注每分如何制造空当、关键分的发球与站位变化','只数 ACE 数量','只看最终比分'],a:1,exp:'带着"如何制造优势、失误是受迫还是主动、关键分有何变化"的问题看球，复盘能力提升最快。'}
 ];
+var REF_MATCHES = [
+  {
+    id: 1, title: "基础报分", sub: "发球方在前 · 局末呼报",
+    tags: ["单打", "三盘两胜", "有占先"],
+    brief: "A 先发球。第 1 局：A、A、B、A、A；第 2 局（B 发球）：B、B、A、B、B。",
+    log: [
+      {label: "第1局 · A发球", items: ["A","A","B","A","A"], type: "point"},
+      {label: "第2局 · B发球", items: ["B","B","A","B","B"], type: "point"}
+    ],
+    questions: [
+      {q: "第 1 局打到 A 得 2 分、B 得 1 分时，主裁该怎么报分？",
+       opts: ["30-15", "15-30", "30-30", "40-15"], a: 0,
+       why: "发球方 A 的分数在前：A 得 2 分 = 30，B 得 1 分 = 15，所以报 30-15。不是先报领先方，也不是按观众视角。"},
+      {q: "第 1 局结束，A 拿下。主裁应该怎么呼报？",
+       opts: ["Game，A，1-0", "Game，B，0-1", "Set，A，1-0", "Game，A，15-0"], a: 0,
+       why: "局末先报胜方名字，再报局分：Game，A，1-0。第 1 局是奇数局，结束后双方换边。"},
+      {q: "第 2 局 B 拿下，局分 1-1。此时是否换边？",
+       opts: ["换边", "不换边"], a: 1,
+       why: "第 2 局是偶数局，不换边。换边发生在每盘第 1、3、5…奇数局结束后；盘末还有一条特殊规则（见第 4 场）。"}
+    ],
+    final: "第 1 局 A 拿下，第 2 局 B 拿下，局分 1-1；第 3 局轮到 A 发球。"
+  },
+  {
+    id: 2, title: "平分与占先", sub: "Deuce / 占先循环",
+    tags: ["单打", "有占先", "一局"],
+    brief: "A 发球，本局从 0-0 开始。得分顺序：A、B、B、A、A、B、A、B、A、B、A、A。",
+    log: [{label: "本局 · A发球", items: ["A","B","B","A","A","B","A","B","A","B","A","A"], type: "point"}],
+    questions: [
+      {q: "打到 40-40（双方各 3 分），主裁应该怎么呼报？",
+       opts: ["Deuce（平分）", "Advantage A", "40-30", "Game A"], a: 0,
+       why: "双方各 3 分就是 40-40，标准呼报是 Deuce（平分），不是“40 平”。此后每次回到 40-40 都叫 Deuce。"},
+      {q: "A 拿下平分后的下一分，主裁怎么呼报？",
+       opts: ["Advantage A（占先，A）", "Game A", "40-30", "Deuce"], a: 0,
+       why: "平分后先赢一分的一方获得占先，呼报“Advantage + 名字”；此时还没赢下这一局，必须再赢一分。"},
+      {q: "B 又追回一分，比分回到什么？",
+       opts: ["Deuce（平分）", "Advantage B（占先，B）", "40-40，B 领先", "Game B"], a: 0,
+       why: "占先方输掉下一分，回到平分，仍叫 Deuce。占先不是“领先到结束”，只是临时领先一分。"},
+      {q: "A 在占先后又拿下下一分，这一局结果是什么？",
+       opts: ["Game，A，1-0", "Advantage A", "Deuce", "Game，B，0-1"], a: 0,
+       why: "平分后必须连赢两分。A 占先后再得一分，连赢两分，拿下这一局；局分 1-0。"}
+    ],
+    final: "A 经过 3 次 Deuce、2 次占先后，以“连赢两分”拿下这一局，局分 1-0。"
+  },
+  {
+    id: 3, title: "无占先（No-Ad）", sub: "40-40 一分决胜 · 接发选边",
+    tags: ["单打/双打", "无占先", "业余赛常见"],
+    brief: "赛制约定无占先：40-40 后只打一分，赢者直接拿局。A 发球，得分顺序：A、B、A、B、A、B，随后 B 赢下第 7 分。",
+    log: [{label: "本局 · A发球", items: ["A","B","A","B","A","B","B"], type: "point"}],
+    questions: [
+      {q: "打到 40-40 时，无占先赛制下下一分是什么性质？",
+       opts: ["决胜分：谁赢谁直接拿下这一局", "占先分：A 占先，还要再赢一分", "重赛这一分", "必须连赢两分才拿下"], a: 0,
+       why: "无占先（No-Ad）就是取消占先循环：40-40 后只打一分，赢者直接赢下这一局。记分表上通常在这一分旁画圈或写“DP”。"},
+      {q: "无占先单打，40-40 时谁来决定这一分从哪边发？",
+       opts: ["接发球方 B 选择左区或右区接发", "发球方 A 选择发球区", "主裁指定接发区", "掷币决定"], a: 0,
+       why: "ITF 无占先规则：接发球方选择从右半区还是左半区接发；发球方从对应半区发。双打由接发队选半区，但两人不能换位；混双由与发球者同性别的球员接发。"},
+      {q: "B 赢下这一分，主裁怎么呼报？",
+       opts: ["Game，B", "Advantage B", "Game，A", "Deuce"], a: 0,
+       why: "无占先没有 Advantage：B 赢下决胜分，直接 Game，B。局分按先发球方在前记为 0-1。"},
+      {q: "双打无占先，40-40 时接发球方可以临时换位吗？",
+       opts: ["不可以，必须按原站位接发", "可以，换位后由另一人接", "只有混双可以换位", "由发球方决定能否换位"], a: 0,
+       why: "接发方可以选择左/右半区，但不能为了“换一个人接”而交换站位。混双还有额外限制：由与发球者同性别的球员接这一分。"}
+    ],
+    final: "B 拿下决胜分，Game，B，局分 0-1；无占先赛制下没有“占先”这一步。"
+  },
+  {
+    id: 4, title: "一盘 6-4 与换边", sub: "偶数局盘末不换边",
+    tags: ["单打", "6局盘", "换边陷阱"],
+    brief: "A 先发球。本盘局数胜者顺序：A、B、A、B、A、B、A、A、B、A，A 以 6-4 拿下。",
+    log: [{label: "第1盘 · 局数顺序", items: ["A","B","A","B","A","B","A","A","B","A"], type: "game"}],
+    questions: [
+      {q: "第 7 局结束，局分 4-3。此时换边吗？",
+       opts: ["换边", "不换边"], a: 0,
+       why: "第 7 局是奇数局，换边。记住：每盘第 1、3、5、7、9…局结束后换边。"},
+      {q: "第 9 局结束，局分 5-4。此时换边吗？",
+       opts: ["换边", "不换边"], a: 0,
+       why: "第 9 局仍是奇数局，换边。此时 A 5-4 领先，但还没拿下本盘。"},
+      {q: "第 10 局 A 拿下，6-4 结束本盘。盘末是否换边？",
+       opts: ["不换，下一盘第 1 局结束后再换", "换，盘末必须换", "立即换边，然后马上发下一盘", "由裁判长决定"], a: 0,
+       why: "本盘共 10 局（偶数）。规则：盘末换边，除非该盘总局数为偶数；偶数时改为下一盘第 1 局结束后换边。这是最容易被“盘末必须换边”带错的一条。"},
+      {q: "下一盘谁先发球？",
+       opts: ["A", "B", "重新掷币", "由上一盘胜者决定"], a: 0,
+       why: "发球顺序跨盘连续：本盘第 10 局是 B 发球，第 11 局轮到 A，所以 A 先发下一盘。规律：上一盘局数为偶数 → 同一人先发；为奇数（如 6-3）→ 对手先发。"}
+    ],
+    final: "A 6-4 拿下第 1 盘；盘末不换边，下一盘第 1 局后换边；下一盘 A 先发球。"
+  },
+  {
+    id: 5, title: "抢七", sub: "7分净胜2 · 6分换边",
+    tags: ["单打", "6-6", "抢七"],
+    brief: "一盘打到 6-6，进入抢七（7 分，净胜 2）。按发球顺序第 13 局轮到 A，A 发抢七第 1 分。抢七小分顺序：A、B、B、A、A、B、A、B、A、A、B、B、A、A。",
+    log: [{label: "抢七 · A先发", items: ["A","B","B","A","A","B","A","B","A","A","B","B","A","A"], type: "tb"}],
+    questions: [
+      {q: "抢七打到 3-3，此时换边吗？",
+       opts: ["换边", "不换边", "等下一次发球再换"], a: 0,
+       why: "抢七每 6 分换边。3-3 刚好打完 6 分，立即换边；之后 6-6、9-9（如果打到）再换。"},
+      {q: "A 以 6-4 领先，还要几分才能拿下抢七？",
+       opts: ["1 分", "2 分", "3 分", "必须打到 10 分"], a: 0,
+       why: "抢七先到 7 分且净胜 2。6-4 再赢 1 分就是 7-4，净胜 3，直接拿下。若比分是 6-5，则再赢 1 分到 7-5 也能拿下；但 6-6 就必须继续。"},
+      {q: "抢七打到 6-6，接下来怎么决出胜者？",
+       opts: ["继续打，直到一方净胜 2 分", "先到 7 分者直接胜", "直接进入抢十", "重赛这一盘"], a: 0,
+       why: "6-6 后仍要净胜 2 分：可能 8-6、9-7、10-8…没有上限。盘分最终记 7-6。"},
+      {q: "抢七 8-6，A 拿下。本盘比分和下一盘谁先发球？",
+       opts: ["A 7-6，B 先发球", "A 7-6，A 先发球", "A 8-6，A 先发球", "A 7-6，重新掷币"], a: 0,
+       why: "抢七小分 8-6，盘分记 7-6。抢七先发球的 A 在下一盘先接发，所以 B 先发下一盘。这是“抢七先发者下一盘先接发”的直接应用。"}
+    ],
+    final: "A 以 7-6（抢七 8-6）拿下本盘；下一盘 B 先发球。"
+  },
+  {
+    id: 6, title: "决胜盘抢十", sub: "Match Tiebreak · 先到10",
+    tags: ["三盘两胜", "决胜盘", "抢十"],
+    brief: "前两盘：A 6-4、B 6-3，盘分 1-1。赛前约定决胜盘用 10 分决胜局（Match Tiebreak）替代第三盘。A 先发第 1 分；小分顺序：A、B、A、B、A、A、B、A、B、A、B、A、A、B、B、A、A。",
+    log: [{label: "决胜盘 · 10分抢十", items: ["A","B","A","B","A","A","B","A","B","A","B","A","A","B","B","A","A"], type: "tb"}],
+    questions: [
+      {q: "抢十打到 4-2（已打完 6 分），此时换边吗？",
+       opts: ["换边", "不换边"], a: 0,
+       why: "10 分决胜局同样每 6 分换边。4-2 时正好 6 分，换边；之后 6 分再换（若还没结束）。"},
+      {q: "打到第 12 分结束，当前小分是多少？",
+       opts: ["7-5", "6-5", "8-5", "7-6"], a: 0,
+       why: "按顺序数：A 在第 1、3、5、6、8、10、12 分得分 = 7；B 在第 2、4、7、9、11 分得分 = 5，所以 7-5。"},
+      {q: "A 以 10-7 拿下，最终比赛比分怎么写？",
+       opts: ["A 6-4 3-6 [10-7]", "A 6-4 3-6 7-6", "A 6-4 3-6 10-7", "A 6-4 3-6 6-4"], a: 0,
+       why: "第三盘是 10 分决胜局，不是 7 分抢七，也不是完整一盘。规范写法用方括号标出抢十小分：[10-7]。盘分 2-1，A 胜。"},
+      {q: "这种 10 分决胜局，先到几分、需要净胜几分？",
+       opts: ["先到 10 分，净胜 2 分", "先到 7 分，净胜 2 分", "先到 10 分，净胜 1 分", "先到 11 分，净胜 2 分"], a: 0,
+       why: "Match Tiebreak 先到 10 分且净胜 2。9-9 后要打到 11-9、12-10…；它常用于替代决胜盘，节省时间。"}
+    ],
+    final: "A 以 6-4、3-6、[10-7] 赢下比赛；第三盘是抢十，不记 7-6。"
+  },
+  {
+    id: 7, title: "双打轮转", sub: "A→C→B→D · 抢七发球",
+    tags: ["双打", "发球顺序", "接发站位"],
+    brief: "双打：A/B 对 C/D。A 发第 1 局。每盘开始可重新决定谁先发；盘内顺序按 A → C → B → D 循环，不重置。",
+    questions: [
+      {q: "第 5 局谁发球？",
+       opts: ["A", "B", "C", "D"], a: 0,
+       why: "顺序是 A(1) → C(2) → B(3) → D(4) → A(5)。同一队两人不能连发；A 发 1、5、9…，B 发 3、7、11…"},
+      {q: "第 3 局谁发球？",
+       opts: ["B", "A", "C", "D"], a: 0,
+       why: "第 1 局 A，第 3 局轮到 A 的搭档 B。双打每盘开始定一次顺序，之后 A→C→B→D 直到盘末。"},
+      {q: "双方打到 6-6 进入抢七，谁发第 1 分？",
+       opts: ["A", "B", "C", "D"], a: 0,
+       why: "6-6 时第 13 局轮到 A，抢七由“轮到发球的人”发第 1 分。之后 C 连发 2 分、B 连发 2 分、D 连发 2 分…按原顺序继续。"},
+      {q: "抢七结束后进入下一盘，哪一队先发球？",
+       opts: ["C/D 队", "A/B 队", "重新掷币", "由抢七胜者决定"], a: 0,
+       why: "抢七先发的 A 在下一盘先接发，所以 C/D 队发第 1 局。具体由 C 还是 D 发，按规则该队可在盘初决定；但“哪一队先发”由发球顺序决定，不是重新掷币。"}
+    ],
+    final: "双打顺序 A→C→B→D；6-6 抢七 A 先发；下一盘 C/D 队先发（具体由该队盘初决定）。接发站位每盘固定，不能临时换。"
+  },
+  {
+    id: 8, title: "裁判呼报", sub: "Fault / Let / Not up / Touch",
+    tags: ["判罚", "呼报", "情景题"],
+    brief: "下面 6 个情景都发生在你在场边主裁的小比赛里。先判断该喊什么，再判断这一分归谁。",
+    questions: [
+      {q: "一发擦网后仍然落在正确发球区。你怎么呼报？",
+       opts: ["Let，重发第一发球", "Fault，接着发第二发球", "重赛整分", "好球，继续"], a: 0,
+       why: "发球擦网后仍落有效区 = 服务 Let，重发该发球。一发 Let 不消耗一发，仍然是一发；二发 Let 则重发二发。"},
+      {q: "二发擦网后落在发球区外。你怎么呼报？",
+       opts: ["Fault，二发失误，接发方得分", "Let，重发二发", "Out，接发方得分", "重赛这一分"], a: 0,
+       why: "擦网后落在有效区外不是 Let，是 Fault。二发再 Fault 就是双误，接发方得分。主裁通常只喊 Fault，不喊“double fault”。"},
+      {q: "球落地时压到边线。怎么判？",
+       opts: ["好球/界内，压线算界内", "Out，出界", "Let，重赛", "由球员自己决定"], a: 0,
+       why: "线是场地的一部分，球压线即界内。呼报“好球/In”，不要喊“压线了但算出界”。"},
+      {q: "对方回球后，球在你这边第二次落地，你才把球打回去。怎么判？",
+       opts: ["Not up（两跳），你失分", "好球，继续", "Let，重赛", "Touch，你失分"], a: 0,
+       why: "球第二次落地后不能再击球。呼报 Not up（两跳），击球方失分。注意：不是“晚了一点”，而是这一分已经结束。"},
+      {q: "活球中你为了救球，身体或球拍碰到球网。怎么判？",
+       opts: ["Touch，你失分", "Let，重赛", "Fault，你失分", "好球，继续"], a: 0,
+       why: "活球中触及球网、网柱、单打杆，或侵入对方场区，判 Touch，触网方失分。哪怕球还没落地、你只是轻轻碰了一下。"},
+      {q: "旁边场地的球滚进你的场地，比赛被迫停下。怎么处理？",
+       opts: ["Let，重赛这一分，从第一发球开始", "继续打，不管它", "判滚球一方失分", "这一分直接给领先方"], a: 0,
+       why: "外来球/杂物进入场地属于不可控干扰，判 Let，重赛这一分，并从第一发球开始。若是球员自己故意干扰，则判 Hindrance，干扰方失分。"}
+    ],
+    final: "呼报要短、响、果断：Let 重发、Fault 失一发、Not up 两跳、Touch 触网、外来干扰 Let 重赛。"
+  },
+  {
+    id: 9, title: "完整比赛记分", sub: "三盘两胜 + 决胜盘抢十",
+    tags: ["完整比赛", "比分书写", "算术"],
+    brief: "A 对 B，三盘两胜，有占先。第 1 盘 A 6-4；第 2 盘 B 6-3；决胜盘抢十，A 10-7。",
+    log: [
+      {label: "第1盘 · A 6-4", items: ["A","B","A","B","A","B","A","A","B","A"], type: "game"},
+      {label: "第2盘 · B 6-3", items: ["B","A","B","A","B","A","B","B","B"], type: "game"},
+      {label: "决胜盘 · A 10-7", items: ["A","B","A","B","A","A","B","A","B","A","B","A","A","B","B","A","A"], type: "tb"}
+    ],
+    questions: [
+      {q: "第 2 盘结束，盘分是多少？",
+       opts: ["1-1", "2-0", "1-0", "0-2"], a: 0,
+       why: "A 拿下第 1 盘，B 拿下第 2 盘，盘分 1-1。三盘两胜进入决胜盘。"},
+      {q: "决胜盘开始前，应该打什么？",
+       opts: ["10 分决胜局（抢十）", "完整第三盘，6 局", "7 分抢七", "加赛一局"], a: 0,
+       why: "赛前约定决胜盘用 Match Tiebreak（10 分决胜局）替代第三盘：先到 10 分且净胜 2。不是 7 分抢七，也不是完整一盘。"},
+      {q: "A 最终赢下比赛，比分怎么写？",
+       opts: ["A 6-4 3-6 [10-7]", "A 6-4 3-6 10-7", "A 6-4 3-6 7-6", "B 6-4 3-6 [10-7]"], a: 0,
+       why: "按 A 的视角：6-4、3-6，决胜盘抢十用方括号 [10-7]。盘分 2-1，A 胜。写成 7-6 会把“抢十”误写成“抢七”。"},
+      {q: "前两盘一共打了多少局（不含抢十）？",
+       opts: ["19 局", "18 局", "20 局", "21 局"], a: 0,
+       why: "6-4 是 10 局，6-3 是 9 局，合计 19 局。抢十是“分”，不计入局数；算局数时不要把抢十加进去。"}
+    ],
+    final: "A 以 6-4、3-6、[10-7] 获胜；前两盘 19 局，决胜盘是抢十。"
+  },
+  {
+    id: 10, title: "信任制与流程", sub: "小型比赛 · 信任制",
+    tags: ["信任制", "赛前流程", "记分表"],
+    brief: "这是一场俱乐部小比赛：没有司线、没有球童，采用信任制（球员自己呼报边线/底线）。你被安排在场边记分。",
+    questions: [
+      {q: "信任制小比赛里，你的核心职责是什么？",
+       opts: ["记分、解释规则、处理争议；不替球员呼报线", "负责所有边线和底线的呼报", "只翻记分牌，其他一律不管", "替球员决定每一分谁赢"], a: 0,
+       why: "信任制的核心是“场上球员自己呼报”。你是记分员 + 规则裁判 + 争议协调人，不是司线。替球员判线会制造更多争议。"},
+      {q: "赛前你必须和双方确认哪些“变量”？",
+       opts: ["盘数、局数、有无占先、6-6 打什么、决胜盘怎么打、发球顺序", "只需要确认谁发球", "只需要确认用哪种球", "由球员自己商量，裁判不用管"], a: 0,
+       why: "小比赛的赛制经常是“自定义”的：三盘两胜/一盘、6 局/4 局短盘、有占先/无占先、6-6 抢七/抢十、决胜盘长盘/抢十。赛前不复述，后面一定吵。"},
+      {q: "球员对一分是否出界争执不下，你怎么办？",
+       opts: ["先听双方，按信任制以场上呼报为准；无法解决请裁判长，不自行改判事实", "直接判领先方得分", "让观众投票", "重赛整场"], a: 0,
+       why: "信任制下你没有“鹰眼”。先让双方说明，尊重场上呼报；涉及规则可以解释，事实争议无法解决就找裁判长。不要为了“显得权威”自己改判。"},
+      {q: "记分表应该怎么记？",
+       opts: ["每局记胜方和局分；每盘记盘分；赛末核对总比分并让双方签字", "只记最后谁赢", "每分都画在场地上", "等比赛结束再回忆着写"], a: 0,
+       why: "记分表是争议时的唯一凭据：每局记胜方与局分，每盘记盘分，抢七记小分；赛末核对总比分，双方签字。别等赛后凭记忆补。"},
+      {q: "比赛结束，主裁的规范呼报是哪一句？",
+       opts: ["Game, Set and Match，A", "Game，A，6-4", "Set，A，2-1", "Match point，A"], a: 0,
+       why: "赛末规范呼报：Game, Set and Match + 胜者名字。随后核对记分表、双方签字；不要在现场和球员复盘判罚。"}
+    ],
+    final: "信任制：球员自己呼报，你负责记分、规则和争议；赛前复述赛制，赛末核对签字。"
+  }
+];
+
+/* ================================================================
+   裁判模式：10 场 42 题
+   数据由原「网球计分裁判训练器」迁移；页面复用观赛课堂的视觉系统
+================================================================ */
+
+var REF_TOTAL_Q = REF_MATCHES.reduce(function (n, m) { return n + m.questions.length; }, 0);
+
+var REF_RULES = [
+  '一局：0=Love、1=15、2=30、3=40、4=Game；40-40 叫 Deuce；占先后再赢 1 分才 Game，输回去又回 Deuce；永远先报发球方。',
+  '一盘：先到 6 局且净胜 2；6-6 抢七，先到 7 分且净胜 2；抢七只报数字，每 6 分换边，先发者下一盘先接发。',
+  '换边：每盘第 1、3、5…奇数局后；盘末若该盘总局数为偶数（6-4、6-2、7-5）不换，下一盘第 1 局后换。',
+  '发球顺序跨盘连续：单打上一盘偶数局→同一人先发，奇数局→对手先发；双打先定“哪一队”，再由队内定人。',
+  '赛前确认赛制：几盘、6 局/4 局短盘、有占先/无占先、决胜盘长盘/7 分抢七/10 分抢十；无占先 40-40 一分决胜，接发方选左/右区。'
+];
+
+var REF_FLOW = [
+  '赛前确认赛制：盘数、局数、有无占先、6-6 打什么、决胜盘怎么打、发球顺序。',
+  '检查场地、球、记分表；确认双方姓名与队伍，主裁椅放在网柱旁、视线覆盖两条边线。',
+  '掷币或按规程确定发球与接发；热身计时，开场前复述关键规则。',
+  '每分先报发球方分数；局末报 Game + 胜方 + 局分。',
+  '每局记胜方与局分；第 1、3、5…奇数局后换边。',
+  '盘末核对盘分；该盘总局数为偶数时不换边，下一盘第 1 局后再换。',
+  '6-6 确认抢七/抢十；抢七每 6 分换边，发球按轮转继续。',
+  '赛末呼报 Game, Set and Match + 胜者；核对记分表，双方签字。'
+];
+
+var REF_UI = { locked: false, picked: null, showFinal: false };
+
+function defaultRefState() {
+  var matches = [];
+  for (var i = 0; i < REF_MATCH_COUNT; i++) {
+    matches.push({ i: 0, correct: 0, done: false, wrong: [], locked: false, picked: null });
+  }
+  return { active: 0, matches: matches };
+}
+
+function mergeRefState(saved) {
+  var base = defaultRefState();
+  if (!saved || typeof saved !== 'object') return base;
+  if (Number.isInteger(saved.active) && saved.active >= 0 && saved.active < REF_MATCH_COUNT) {
+    base.active = saved.active;
+  }
+  if (Array.isArray(saved.matches)) {
+    for (var i = 0; i < REF_MATCH_COUNT; i++) {
+      var sm = saved.matches[i];
+      if (!sm || typeof sm !== 'object') continue;
+      var bm = base.matches[i];
+      if (Number.isInteger(sm.i)) bm.i = Math.max(0, Math.min(20, sm.i));
+      if (Number.isInteger(sm.correct)) bm.correct = Math.max(0, Math.min(20, sm.correct));
+      if (sm.done === true) bm.done = true;
+      if (Array.isArray(sm.wrong)) {
+        bm.wrong = sm.wrong.filter(function (w) { return w && typeof w === 'object'; });
+      }
+      if (sm.locked === true) bm.locked = true;
+      if (Number.isInteger(sm.picked)) bm.picked = Math.max(0, Math.min(3, sm.picked));
+    }
+  }
+  return base;
+}
+
+function refDoneCount() {
+  var n = 0;
+  for (var i = 0; i < REF_MATCH_COUNT; i++) {
+    if (STATE.referee.matches[i].done) n++;
+  }
+  return n;
+}
+
+function refTotalCorrect() {
+  var n = 0;
+  for (var i = 0; i < REF_MATCH_COUNT; i++) {
+    n += STATE.referee.matches[i].correct;
+  }
+  return n;
+}
+
+function refMaxUnlocked() {
+  var n = 0;
+  for (var i = 0; i < REF_MATCH_COUNT; i++) {
+    if (STATE.referee.matches[i].done) n = i + 1;
+    else break;
+  }
+  return Math.min(n, REF_MATCH_COUNT - 1);
+}
+
+function refIsLocked(i) {
+  return i > refMaxUnlocked() && !STATE.referee.matches[i].done;
+}
+
+function refFirstUnfinished() {
+  for (var i = 0; i < REF_MATCH_COUNT; i++) {
+    if (!STATE.referee.matches[i].done) return i;
+  }
+  return REF_MATCH_COUNT - 1;
+}
+
+function refLetter(i) {
+  return ['A', 'B', 'C', 'D'][i] || '';
+}
+
+function refGoMatch(i, noScroll) {
+  if (i < 0 || i >= REF_MATCH_COUNT) return;
+  if (refIsLocked(i)) return;
+  STATE.referee.active = i;
+  REF_UI.locked = false;
+  REF_UI.picked = null;
+  REF_UI.showFinal = false;
+  saveState();
+  renderRefRail();
+  renderRefStage();
+  if (!noScroll) {
+    var el = $('#refStage');
+    if (el && el.scrollIntoView) {
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    }
+  }
+}
+
+function refShowFinal() {
+  REF_UI.showFinal = true;
+  REF_UI.locked = false;
+  REF_UI.picked = null;
+  saveState();
+  renderRefRail();
+  renderRefStage();
+  goTop();
+}
+
+function refBackSchedule() {
+  REF_UI.showFinal = false;
+  REF_UI.locked = false;
+  REF_UI.picked = null;
+  renderRefRail();
+  renderRefStage();
+  goTop();
+}
+
+function refResetMatch(i) {
+  if (typeof window.confirm === 'function' && !window.confirm('重做第 ' + (i + 1) + ' 场？本场已答记录会清空。')) return;
+  var st = STATE.referee.matches[i];
+  st.i = 0;
+  st.correct = 0;
+  st.done = false;
+  st.wrong = [];
+  st.locked = false;
+  st.picked = null;
+  STATE.referee.active = i;
+  REF_UI.locked = false;
+  REF_UI.picked = null;
+  REF_UI.showFinal = false;
+  saveState();
+  renderRefRail();
+  renderRefStage();
+  goTop();
+}
+
+function refResetAll() {
+  if (typeof window.confirm === 'function' && !window.confirm('重新开始全部 10 场？所有裁判模式记录会清空。')) return;
+  STATE.referee = defaultRefState();
+  REF_UI.locked = false;
+  REF_UI.picked = null;
+  REF_UI.showFinal = false;
+  saveState();
+  renderReferee();
+  goTop();
+}
+
+function refCheatHTML() {
+  return '<details class="ref-cheat" open><summary>60 分钟速查卡 · 5 条必背 + 8 步主裁流程</summary>'
+    + '<div class="ref-cheat-body"><div><h4>先背死这 5 条</h4><ul>'
+    + REF_RULES.map(function (r) { return '<li>' + r + '</li>'; }).join('')
+    + '</ul><p class="ref-note">业余小比赛多为信任制：球员自己呼线，你负责记分、解释规则、处理争议，不替球员判线。</p></div>'
+    + '<div><h4>上场 8 步</h4><ol class="ref-flow">'
+    + REF_FLOW.map(function (r) { return '<li>' + r + '</li>'; }).join('')
+    + '</ol><p class="ref-quality">专注 · 声音 · 站位 · 规则 · 边界 · 记分</p></div></div></details>';
+}
+
+function refHomeCTA() {
+  var done = refDoneCount();
+  return '<div class="ref-cta"><div><div class="rc-kicker">NEW · 裁判模式</div><h3>10 场记分实训 · 42 题</h3>'
+    + '<p>从报分、平分、换边到抢七、抢十、双打轮转和信任制流程；每题即时判分，学完就能上场记分。</p></div>'
+    + '<div class="rc-side"><div class="rc-stat"><b>10</b><span>场模拟</span></div>'
+    + '<div class="rc-stat"><b>42</b><span>道题</span></div>'
+    + '<div class="rc-stat"><b>' + done + '</b><span>已完成</span></div>'
+    + '<a class="btn btn-primary" href="#/referee">进入裁判模式 →</a></div></div>';
+}
+
+function renderReferee() {
+  var done = refDoneCount();
+  var first = refFirstUnfinished();
+  var startText = done >= REF_MATCH_COUNT ? '查看总成绩' : (done > 0 ? '继续第 ' + (first + 1) + ' 场' : '开始第 1 场');
+  var finalBtn = done > 0 ? '<button class="btn btn-ghost" id="refTopFinal">查看总成绩</button>' : '';
+  $('#app').innerHTML =
+    '<div class="hero ref-hero"><div class="kicker">REFEREE MODE · 10 场 42 题</div>'
+    + '<h2>裁判模式：<span class="ref-h2-tail">从会算分到敢呼报</span></h2>'
+    + '<p>这不是观赛科普，而是上场前的决策训练。10 场小比赛、42 道情景题，覆盖报分、平分、无占先、换边、抢七、抢十、双打轮转、呼报和信任制流程。每题即时判分，错题给解释。</p>'
+    + '<div class="ref-stats"><div><b>10</b><span>场模拟</span></div><div><b>42</b><span>道情景题</span></div><div><b>60</b><span>分钟速成</span></div></div>'
+    + '<div class="hero-actions"><button class="btn btn-primary" id="refStart">' + startText + '</button>'
+    + '<a class="btn btn-ghost" href="#/s1">复习计分规则</a>' + finalBtn + '</div></div>'
+    + refCheatHTML()
+    + '<div class="ref-layout"><aside class="ref-rail" id="refRail"></aside><section class="ref-stage" id="refStage"></section></div>';
+  renderRefRail();
+  renderRefStage();
+  var start = $('#refStart');
+  if (start) start.addEventListener('click', function () {
+    if (refDoneCount() >= REF_MATCH_COUNT) { refShowFinal(); return; }
+    refGoMatch(refFirstUnfinished());
+  });
+  var topFinal = $('#refTopFinal');
+  if (topFinal) topFinal.addEventListener('click', refShowFinal);
+}
+
+function renderRefRail() {
+  var rail = $('#refRail');
+  if (!rail) return;
+  var r = STATE.referee;
+  var done = refDoneCount();
+  var pct = Math.round(done / REF_MATCH_COUNT * 100);
+  var html = '<div class="ref-rail-head"><b>10 场考核</b><span>' + done + '/10 完成</span></div>'
+    + '<div class="ref-rail-bar"><i style="width:' + pct + '%"></i></div><div class="ref-rail-list">';
+  REF_MATCHES.forEach(function (m, idx) {
+    var st = r.matches[idx];
+    var locked = refIsLocked(idx);
+    var active = !REF_UI.showFinal && idx === r.active;
+    var status = st.done ? st.correct + '/' + m.questions.length : (locked ? '未解锁' : (active ? (st.i > 0 ? st.i + '/' + m.questions.length + ' 题' : '进行中') : '待开始'));
+    var cls = 'ref-mi' + (active ? ' active' : '') + (st.done ? ' done' : '') + (locked ? ' locked' : '');
+    html += '<div class="' + cls + '" data-ref-match="' + idx + '"><span class="ref-mi-n">' + (st.done ? '✓' : String(idx + 1).padStart(2, '0')) + '</span>'
+      + '<span class="ref-mi-body"><span class="ref-mi-title">' + m.title + '</span><span class="ref-mi-sub">' + m.sub + '</span></span>'
+      + '<span class="ref-mi-score">' + status + '</span></div>';
+  });
+  html += '</div><div class="ref-rail-hint">左右滑动选择场次 · 共 10 场</div><button class="ref-reset" id="refResetAll">重新开始全部</button>';
+  rail.innerHTML = html;
+  $all('.ref-mi', rail).forEach(function (el) {
+    el.addEventListener('click', function () { refGoMatch(+el.getAttribute('data-ref-match')); });
+  });
+  var reset = $('#refResetAll', rail);
+  if (reset) reset.addEventListener('click', refResetAll);
+}
+
+function refStageHead(m, kicker) {
+  var tags = (m.tags || []).map(function (t) { return '<span class="ref-tag">' + t + '</span>'; }).join('');
+  var log = '';
+  if (m.log && m.log.length) {
+    log = '<div class="ref-log">' + m.log.map(function (l) {
+      return '<span class="ref-log-label">' + l.label + '</span>' + l.items.map(function (it) {
+        return '<span class="ref-log-item">' + it + '</span>';
+      }).join('');
+    }).join('') + '</div>';
+  }
+  return '<div class="ref-stage-head"><div class="ref-kicker">' + kicker + '</div><h2>' + m.title + '</h2>'
+    + '<div class="ref-sub">' + m.sub + '</div><div class="ref-tags">' + tags + '</div>'
+    + '<div class="ref-brief">' + m.brief + '</div>' + log + '</div>';
+}
+
+function renderRefStage() {
+  var stage = $('#refStage');
+  if (!stage) return;
+  if (REF_UI.showFinal) {
+    stage.innerHTML = refFinalHTML();
+    bindRefFinal();
+    return;
+  }
+  var r = STATE.referee;
+  var idx = r.active;
+  var m = REF_MATCHES[idx];
+  var st = r.matches[idx];
+  if (!m) return;
+  var locked = REF_UI.locked || st.locked;
+  var picked = REF_UI.picked !== null ? REF_UI.picked : st.picked;
+  if (st.done) {
+    stage.innerHTML = refResultHTML(m, st, idx);
+    bindRefResult(m, st, idx);
+    return;
+  }
+  var q = m.questions[st.i];
+  if (!q) {
+    st.done = true;
+    saveState();
+    stage.innerHTML = refResultHTML(m, st, idx);
+    bindRefResult(m, st, idx);
+    return;
+  }
+  var opts = q.opts.map(function (op, oi) {
+    var cls = 'q-opt';
+    if (locked) {
+      cls += ' locked';
+      if (oi === q.a) cls += ' right';
+      else if (oi === picked) cls += ' wrong';
+    }
+    return '<div class="' + cls + '" data-ref-o="' + oi + '"><span class="key">' + refLetter(oi) + '</span><span>' + op + '</span></div>';
+  }).join('');
+  var exp = locked ? '<div class="q-exp show"><b>解析：</b>' + q.why + '（正确答案 ' + refLetter(q.a) + '）</div>' : '';
+  var action = locked
+    ? '<button class="btn btn-primary" id="refNext">' + (st.i + 1 >= m.questions.length ? '查看本场结果' : '下一题 →') + '</button>'
+    : '<span class="ref-hint">选择后立即判分，不能改选</span>';
+  stage.innerHTML = refStageHead(m, 'MATCH ' + String(m.id).padStart(2, '0') + ' / 10 · 第 ' + (st.i + 1) + ' / ' + m.questions.length + ' 题')
+    + '<div class="quiz ref-quiz"><h3>第 ' + (st.i + 1) + ' 题</h3><div class="q-lead">第 ' + (st.i + 1) + ' / ' + m.questions.length + ' 题 · 选一个答案</div>'
+    + '<div class="q-item"><div class="q-stem"><span class="qn">Q' + (st.i + 1) + '</span>' + q.q + '</div>' + opts + exp + '</div>'
+    + '<div class="quiz-actions">' + action + '</div></div>';
+  $all('.q-opt', stage).forEach(function (o) {
+    o.addEventListener('click', function () {
+      if (locked) return;
+      refAnswer(+o.getAttribute('data-ref-o'));
+    });
+  });
+  var next = $('#refNext', stage);
+  if (next) next.addEventListener('click', refNext);
+}
+
+function refAnswer(oi) {
+  var r = STATE.referee;
+  var idx = r.active;
+  var m = REF_MATCHES[idx];
+  var st = r.matches[idx];
+  var q = m.questions[st.i];
+  if (!q || REF_UI.locked || st.locked) return;
+  REF_UI.locked = true;
+  REF_UI.picked = oi;
+  var res = AppCore.refRecordAnswer(STATE, idx, oi);
+  if (res.ok) saveState();
+  renderRefStage();
+  renderRefRail();
+}
+
+function refNext() {
+  var r = STATE.referee;
+  var idx = r.active;
+  var m = REF_MATCHES[idx];
+  var st = r.matches[idx];
+  if (!REF_UI.locked && !st.locked) return;
+  AppCore.refAdvance(STATE, idx);
+  REF_UI.locked = false;
+  REF_UI.picked = null;
+  st.locked = false;
+  st.picked = null;
+  saveState();
+  renderRefStage();
+  renderRefRail();
+}
+
+function refResultHTML(m, st, idx) {
+  var total = m.questions.length;
+  var pct = Math.round(st.correct / total * 100);
+  var pass = pct >= 80;
+  var wrong = st.wrong.map(function (w) {
+    return '<div class="ref-wrong-item"><b>Q' + (w.qi + 1) + '</b>' + w.q
+      + '<span>你选 ' + refLetter(w.picked) + ' · 正确 ' + refLetter(w.answer) + '</span>'
+      + '<p>' + w.why + '</p></div>';
+  }).join('');
+  var actions = '';
+  if (idx < REF_MATCH_COUNT - 1) actions += '<button class="btn btn-primary" id="refNextMatch">下一场 →</button>';
+  else actions += '<button class="btn btn-primary" id="refFinalBtn">查看总成绩</button>';
+  actions += '<button class="btn btn-line" id="refRedo">重做本场</button>';
+  return refStageHead(m, 'MATCH ' + String(m.id).padStart(2, '0') + ' / 10 · COMPLETE')
+    + '<div class="ref-result"><div class="ref-result-top"><div class="ref-result-score">' + st.correct + '<small> / ' + total + '</small></div>'
+    + '<div><h3>' + pct + ' 分 · ' + (pass ? '达标' : '未达标') + '</h3><p>' + m.final + '</p></div></div>'
+    + '<div class="ref-result-actions">' + actions + '</div>'
+    + '<div class="ref-wrong"><h4>本场错题</h4>' + (wrong || '<p class="ref-allgood">本场全对，没有错题。</p>') + '</div></div>';
+}
+
+function bindRefResult(m, st, idx) {
+  var n = $('#refNextMatch');
+  if (n) n.addEventListener('click', function () { refGoMatch(idx + 1); });
+  var f = $('#refFinalBtn');
+  if (f) f.addEventListener('click', refShowFinal);
+  var r = $('#refRedo');
+  if (r) r.addEventListener('click', function () { refResetMatch(idx); });
+}
+
+function refFinalHTML() {
+  var done = refDoneCount();
+  var correct = refTotalCorrect();
+  var pct = Math.round(correct / REF_TOTAL_Q * 100);
+  var rows = REF_MATCHES.map(function (m, idx) {
+    var st = STATE.referee.matches[idx];
+    return '<tr><td>' + (idx + 1) + '</td><td>' + m.title + '</td><td>' + (st.done ? st.correct + '/' + m.questions.length : '未完成') + '</td><td>' + (st.done ? Math.round(st.correct / m.questions.length * 100) + ' 分' : '—') + '</td></tr>';
+  }).join('');
+  var allWrong = [];
+  STATE.referee.matches.forEach(function (st, mi) {
+    st.wrong.forEach(function (w) {
+      allWrong.push({ match: REF_MATCHES[mi].title, qi: w.qi, q: w.q, picked: w.picked, answer: w.answer, why: w.why });
+    });
+  });
+  var wrong = allWrong.map(function (w) {
+    return '<div class="ref-wrong-item"><b>' + w.match + ' · Q' + (w.qi + 1) + '</b>' + w.q
+      + '<span>你选 ' + refLetter(w.picked) + ' · 正确 ' + refLetter(w.answer) + '</span>'
+      + '<p>' + w.why + '</p></div>';
+  }).join('');
+  var verdict = done >= REF_MATCH_COUNT
+    ? (pct >= 80 ? '10 场全部完成，正确率达标，可以上场了。' : '10 场全部完成，但正确率低于 80%，建议按错题回查后再来一轮。')
+    : '已完成 ' + done + '/10 场；建议先做完剩下的场次，再看总成绩。';
+  return '<div class="final-hero"><h2>裁判模式 · 总成绩</h2><p>' + verdict + '</p>'
+    + '<div class="final-meta"><div><b>' + correct + '</b>答对题数 / ' + REF_TOTAL_Q + '</div>'
+    + '<div><b>' + pct + '%</b>总正确率</div><div><b>' + done + '</b>完成场次 / 10</div></div>'
+    + '<div class="hero-actions"><button class="btn btn-primary" id="refBackSchedule">回赛程</button>'
+    + '<button class="btn btn-ghost" id="refRestartAll">重新开始全部</button></div></div>'
+    + '<div class="sec-title">逐场成绩</div><div class="tbl-wrap"><table><thead><tr><th>场次</th><th>主题</th><th>得分</th><th>正确率</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+    + '<div class="ref-wrong"><h4>全部错题 · ' + allWrong.length + ' 题</h4>' + (wrong || '<p class="ref-allgood">没有错题。</p>') + '</div>';
+}
+
+function bindRefFinal() {
+  var b = $('#refBackSchedule');
+  if (b) b.addEventListener('click', refBackSchedule);
+  var r = $('#refRestartAll');
+  if (r) r.addEventListener('click', refResetAll);
+}
+
+/* ---- 可单测的裁判模式状态逻辑 ---- */
+AppCore.refRecordAnswer = function (state, mi, oi) {
+  var r = state.referee;
+  var m = REF_MATCHES[mi];
+  var st = r.matches[mi];
+  var q = m && m.questions[st.i];
+  if (!q || st.locked) return { ok: false };
+  var correct = oi === q.a;
+  if (correct) st.correct++;
+  else st.wrong.push({ qi: st.i, q: q.q, picked: oi, answer: q.a, why: q.why });
+  st.locked = true;
+  st.picked = oi;
+  return { ok: true, correct: correct, q: q };
+};
+
+AppCore.refAdvance = function (state, mi) {
+  var m = REF_MATCHES[mi];
+  var st = state.referee.matches[mi];
+  st.i++;
+  if (st.i >= m.questions.length) {
+    st.i = m.questions.length;
+    st.done = true;
+  }
+  st.locked = false;
+  st.picked = null;
+  return { done: st.done, i: st.i };
+};
+
+
 /* ================ 侧栏导航与全局进度 ================ */
 function passedCount(){return STAGES.filter(function(s){return STATE.quiz[s.id]&&STATE.quiz[s.id].passed;}).length;}
 function refreshGlobal(){
@@ -1272,6 +2084,11 @@ function renderNav(active){
   var html='';
   NAV.forEach(function(n){
     var cls=n.id===active?'active':'';
+    if(n.id==='referee'){
+      if(refDoneCount()>=REF_MATCH_COUNT)cls+=' done';
+      html+='<a class="'+cls+' ref-link" data-href="#/referee"><span class="n">'+n.no+'</span><span>'+n.name+'<span class="nav-sub">'+refDoneCount()+'/10 场已完成</span></span></a>';
+      return;
+    }
     if(n.id!=='home'){
       var idx=STAGES.indexOf(STAGES.filter(function(s){return s.id===n.id;})[0])+1;
       if(STATE.quiz[n.id]&&STATE.quiz[n.id].passed)cls+=' done';
@@ -1320,7 +2137,7 @@ function renderHome(){
     +'<div class="hero-actions"><a class="btn btn-primary" href="#/s'+Math.min(nextIdx,6)+'">'
     +(pc===0?'开始第 01 阶段':(nextIdx===7?'复习任意阶段':'继续：第 0'+nextIdx+' 阶段'))+'</a>'
     +'<a class="btn btn-ghost" href="#/final">直接挑战结业考</a></div></div>'
-    +duePanel
+    +duePanel+refHomeCTA()
     +'<div class="sec-title">六阶段学习路径</div>'
     +'<div class="sec-lead">建议按顺序学习；阶段测验正确率 ≥ 80% 自动解锁下一阶段。</div>'
     +'<div class="path-grid">'+cards+'</div>'
@@ -1700,6 +2517,7 @@ function router(){
   var h=location.hash||'#/home';
   var m=h.match(/^#\/s(\d)$/);
   if(m){var i=+m[1];if(i>STATE.unlocked){location.hash='#/home';return;}rememberView('#/s'+i);renderNav('s'+i);renderStage(i);}
+  else if(h==='#/referee'){rememberView('#/referee');renderNav('referee');renderReferee();goTop();}
   else if(h==='#/final'){rememberView('#/final');renderNav('final');renderFinal();goTop();}
   else{if(h!=='#/home')location.hash='#/home';rememberView('#/home');renderNav('home');renderHome();goTop();}
 }
